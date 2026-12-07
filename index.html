@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steven William — Game Programmer · AceSaga99</title>
+  <meta name="description" content="Steven William (AceSaga99) — Game Programmer building in Unity (C#), Godot (GDScript) and Roblox (Luau). Computer Science, BINUS University. Open to internships & work." />
+  <meta name="theme-color" content="#070A12" />
+  <meta property="og:title" content="Steven William — Game Programmer" />
+  <meta property="og:description" content="Unity · Godot · Roblox. Player 1 ready — looking for internship / work." />
+  <meta property="og:image" content="assets/img/odysseus.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23070A12'/><path d='M8 11h16v10H8z' fill='none' stroke='%2300F7FF' stroke-width='2'/><rect x='11' y='15' width='4' height='2' fill='%2300F7FF'/><rect x='12' y='14' width='2' height='4' fill='%2300F7FF'/><circle cx='20' cy='15' r='1.2' fill='%2300F7FF'/><circle cx='22' cy='17' r='1.2' fill='%2300F7FF'/></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== BOOT SCREEN ===================== -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__inner">
+      <p class="boot__brand">ACESAGA99 <span>SYSTEMS</span></p>
+      <div class="boot__log" id="bootLog"></div>
+      <div class="boot__bar"><span id="bootBar"></span></div>
+      <button class="boot__start" id="bootStart" type="button">PRESS START</button>
+      <p class="boot__hint">click · tap · or press any key</p>
+    </div>
+  </div>
+
+  <!-- background layers -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <div class="nav__xp" aria-hidden="true"><span id="xpBar"></span></div>
+    <div class="nav__inner container">
+      <a class="nav__logo" href="#top" aria-label="Back to top">
+        <span class="nav__logo-mark">SW</span>
+        <span class="nav__logo-text">AceSaga<b>99</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#profile" data-nav>Profile</a>
+        <a href="#loadout" data-nav>Loadout</a>
+        <a href="#quests" data-nav>Quest Log</a>
+        <a href="#gdd" data-nav>GDDs</a>
+        <a href="#side" data-nav>Side Quests</a>
+        <a href="#contact" data-nav class="nav__cta">Insert Coin</a>
+      </nav>
+      <button class="nav__trophy" id="trophyBtn" type="button" aria-label="Achievements">
+        <span aria-hidden="true">🏆</span> <span id="achCount">0</span>/<span id="achTotal">0</span>
+      </button>
+      <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="status-pill reveal">
+            <span class="status-pill__dot"></span>
+            <span>PLAYER 1 READY</span> <span class="status-pill__sep">—</span> <span class="status-pill__sub">Looking for internship / work</span>
+          </p>
+
+          <h1 class="hero__title reveal" data-glitch="STEVEN WILLIAM">
+            <span class="hero__title-line">STEVEN</span>
+            <span class="hero__title-line hero__title-line--accent">WILLIAM</span>
+          </h1>
+
+          <p class="hero__typed reveal" aria-live="polite">
+            <span class="mono">&gt;</span> <span id="typed">Game Programmer &amp; Developer</span><span class="caret" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero__lead reveal">
+            I build the systems that make games <em>feel</em> right — combat, resource economies and core game loops —
+            across <b>Unity</b>, <b>Godot</b> and <b>Roblox</b>. Computer Science student at
+            <b>BINUS University</b>, Game Application &amp; Technology stream.
+          </p>
+
+          <div class="hero__actions reveal">
+            <a class="btn btn--primary" href="#quests">
+              <span>▶</span> View Quest Log
+            </a>
+            <a class="btn btn--ghost" href="#contact">Hire Player 1</a>
+          </div>
+
+          <ul class="socials reveal" aria-label="Social links">
+            <li><a href="mailto:stevenwilliam6011@gmail.com" aria-label="Email" data-tip="Email">
+              <svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zm2 .9v9.6h14V7.4l-7 5.1z M6.2 7h11.6L12 11.2z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/steven-william-168033440/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2.5 7v8h2.6v-8zm1.3-4.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM11 10v8h2.6v-4.3c0-1.2.4-2 1.5-2s1.4.9 1.4 2V18H19v-4.8c0-2.4-1.2-3.4-3-3.4-1.3 0-2 .6-2.4 1.2V10z"/></svg></a></li>
+            <li><a href="https://github.com/StevenWilliam46" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a></li>
+            <li><a href="https://acesaga99.itch.io" target="_blank" rel="noopener" aria-label="itch.io" data-tip="itch.io">
+              <svg viewBox="0 0 24 24"><path d="M3.1 3.4C2 4 0 6.3 0 6.9v1c0 1.3 1.2 2.4 2.2 2.4 1.3 0 2.3-1 2.3-2.2 0 1.2 1 2.2 2.2 2.2s2.2-1 2.2-2.2c0 1.2 1 2.2 2.3 2.2h.1c1.3 0 2.3-1 2.3-2.2 0 1.2 1 2.2 2.2 2.2s2.2-1 2.2-2.2c0 1.2 1 2.2 2.3 2.2 1 0 2.2-1.1 2.2-2.4v-1c0-.6-2-2.9-3.1-3.5-3.5-.1-5.9-.2-8.9-.2s-7 .1-8.9.1zm5.7 5.8a2.5 2.5 0 0 1-4.3 0 2.5 2.5 0 0 1-2.5 1.4C1.6 15 1.5 19.4 2 20.3c1.6 1.6 7.4 1.9 10 1.9s8.4-.3 10-1.9c.6-.9.5-5.3.1-9.7a2.5 2.5 0 0 1-2.5-1.4 2.5 2.5 0 0 1-4.3 0 2.5 2.5 0 0 1-2.2 1.2h-.2a2.5 2.5 0 0 1-2.2-1.2 2.5 2.5 0 0 1-2.2 1.2 2.5 2.5 0 0 1-2.2-1.2zM10 12.4c.9 0 1.6 0 2 .5.4-.5 1.1-.5 2-.5 2.7 0 3.2 4 4.2 7.6-.9 2.6-2.1 1-3.9 1-1.3 0-2.3-.4-2.3-.4s-1 .4-2.3.4c-1.8 0-3 1.6-3.9-1 1-3.6 1.5-7.6 4.2-7.6zM12 14s-1.7 1.6-2 2.1l1.4-.1v1.2h1.2V16l1.4.1c-.3-.5-2-2.1-2-2.1z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@acesaga9955" target="_blank" rel="noopener" aria-label="YouTube" data-tip="YouTube">
+              <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></a></li>
+          </ul>
+        </div>
+
+        <!-- Player card -->
+        <aside class="pcard reveal" id="pcard" aria-label="Player card">
+          <div class="pcard__shine" aria-hidden="true"></div>
+          <div class="pcard__head">
+            <span class="mono">PLAYER_01</span>
+            <span class="pcard__online"><i></i>ONLINE</span>
+          </div>
+          <div class="pcard__avatar" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="pcard__ring">
+              <circle cx="60" cy="60" r="54" />
+              <circle cx="60" cy="60" r="54" class="pcard__ring-fill" />
+            </svg>
+            <span class="pcard__mono">SW</span>
+          </div>
+          <p class="pcard__name">Steven William</p>
+          <p class="pcard__alias">@AceSaga99</p>
+
+          <dl class="pcard__stats">
+            <div><dt>Class</dt><dd>Game Programmer</dd></div>
+            <div><dt>Level</dt><dd>Semester 5</dd></div>
+            <div><dt>Guild</dt><dd>BINUS University</dd></div>
+            <div><dt>Base</dt><dd>Jakarta / Bandung, ID</dd></div>
+          </dl>
+
+          <div class="pcard__xp">
+            <div class="pcard__xp-label"><span>Next quest</span><span class="mono">Internship</span></div>
+            <div class="pcard__xp-bar"><span></span></div>
+          </div>
+
+          <div class="pcard__engines">
+            <img src="https://cdn.simpleicons.org/unity/ffffff" alt="Unity" title="Unity" loading="lazy" />
+            <img src="https://cdn.simpleicons.org/godotengine/478CBF" alt="Godot" title="Godot" loading="lazy" />
+            <img src="https://cdn.simpleicons.org/robloxstudio/00A2FF" alt="Roblox Studio" title="Roblox Studio" loading="lazy" />
+          </div>
+        </aside>
+      </div>
+
+      <a class="hero__scroll" href="#profile" aria-label="Scroll down">
+        <span>SCROLL</span><i></i>
+      </a>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>UNITY</span><b>◆</b><span>C# OOP</span><b>◆</b><span>GODOT</span><b>◆</b><span>GDSCRIPT</span><b>◆</b><span>ROBLOX STUDIO</span><b>◆</b><span>LUAU</span><b>◆</b><span>GAMEPLAY SYSTEMS</span><b>◆</b><span>GAME DESIGN</span><b>◆</b>
+        <span>UNITY</span><b>◆</b><span>C# OOP</span><b>◆</b><span>GODOT</span><b>◆</b><span>GDSCRIPT</span><b>◆</b><span>ROBLOX STUDIO</span><b>◆</b><span>LUAU</span><b>◆</b><span>GAMEPLAY SYSTEMS</span><b>◆</b><span>GAME DESIGN</span><b>◆</b>
+      </div>
+    </div>
+
+    <!-- ===================== PROFILE ===================== -->
+    <section class="section" id="profile" data-ach="profile">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker"><span>01</span> Player Profile</p>
+          <h2 class="section__title">Who's holding the controller</h2>
+        </header>
+
+        <div class="profile">
+          <div class="profile__bio panel reveal">
+            <h3 class="panel__title"><span class="mono">// bio.txt</span></h3>
+            <p>
+              Hello! I'm <b>Steven William</b>, a 5th-semester student at <b>BINUS University</b>, majoring in
+              <b>Computer Science</b> with a stream in <b>Game Application and Technology</b>.
+            </p>
+            <p>
+              Whether working with a team or solo, I always take on the role of <b>Game Programmer</b> — building
+              core game logic and interactive systems using <b>C# with OOP principles</b>, <b>Luau</b>, and <b>GDScript</b>.
+            </p>
+            <p>
+              I have hands-on experience shipping projects in <b>Unity</b>, <b>Godot Engine</b>, and <b>Roblox Studio</b>.
+            </p>
+            <div class="callout">
+              <span class="callout__icon" aria-hidden="true">🎯</span>
+              <p><b>Current objective:</b> land an <b>internship / work</b> as a <b>Game Developer, Game Programmer, or Game Designer</b>.</p>
+            </div>
+          </div>
+
+          <div class="profile__side">
+            <div class="counters">
+              <div class="counter panel reveal"><b data-count="4">0</b><span>Games built</span></div>
+              <div class="counter panel reveal"><b data-count="3">0</b><span>Engines</span></div>
+              <div class="counter panel reveal"><b data-count="3">0</b><span>Game languages</span></div>
+              <div class="counter panel reveal"><b data-count="1">0</b><span>Festival entry</span></div>
+            </div>
+
+            <div class="panel reveal">
+              <h3 class="panel__title"><span class="mono">// projects_per_engine</span></h3>
+              <ul class="bars">
+                <li><span class="bars__label">Godot · GDScript</span><span class="bars__track"><i style="--w:100%"></i></span><span class="bars__num">2</span></li>
+                <li><span class="bars__label">Unity · C#</span><span class="bars__track"><i style="--w:50%"></i></span><span class="bars__num">1</span></li>
+                <li><span class="bars__label">Roblox · Luau</span><span class="bars__track"><i style="--w:50%"></i></span><span class="bars__num">1</span></li>
+              </ul>
+              <p class="panel__note">Counted from the games in the Quest Log below.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LOADOUT ===================== -->
+    <section class="section" id="loadout" data-ach="loadout">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker"><span>02</span> Equipped Loadout</p>
+          <h2 class="section__title">Inventory &amp; skill tree</h2>
+        </header>
+
+        <div class="loadout panel reveal">
+          <div class="tabs" role="tablist" id="loadoutTabs"></div>
+          <div class="inventory" id="inventory" role="tabpanel"></div>
+          <p class="inventory__info" id="invInfo"><span class="mono">&gt;</span> Hover an item to inspect it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUESTS ===================== -->
+    <section class="section" id="quests" data-ach="quests">
+      <div class="container">
+        <header class="section__head section__head--row reveal">
+          <div>
+            <p class="section__kicker"><span>03</span> Quest Log</p>
+            <h2 class="section__title">Featured games</h2>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Filter by engine">
+            <button class="chip is-active" data-filter="all" type="button">All</button>
+            <button class="chip" data-filter="Unity" type="button">Unity</button>
+            <button class="chip" data-filter="Godot" type="button">Godot</button>
+            <button class="chip" data-filter="Roblox" type="button">Roblox</button>
+          </div>
+        </header>
+
+        <div class="games" id="games"></div>
+      </div>
+    </section>
+
+    <!-- ===================== GDD ===================== -->
+    <section class="section" id="gdd" data-ach="gdd">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker"><span>04</span> Game Design Documents</p>
+          <h2 class="section__title">The lore behind the builds</h2>
+        </header>
+        <ol class="gdd" id="gddList"></ol>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVITY ===================== -->
+    <section class="section section--tight" id="activity">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker"><span>05</span> Activity</p>
+          <h2 class="section__title">Commit streak</h2>
+        </header>
+        <a class="activity panel reveal" href="https://github.com/StevenWilliam46" target="_blank" rel="noopener">
+          <img id="ghChart" src="https://ghchart.rshah.org/00C2CC/StevenWilliam46" alt="GitHub contribution chart of StevenWilliam46" loading="lazy" />
+          <span class="activity__cta">View GitHub profile <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== SIDE QUESTS ===================== -->
+    <section class="section" id="side" data-ach="side">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker"><span>06</span> Side Quests</p>
+          <h2 class="section__title">Beyond the game engine</h2>
+          <p class="section__sub">
+            Outside of game development, I also build <b>mobile apps</b> and <b>web applications</b> end to end — from the
+            user interface down to the database. Part of this was trained through the <b>Mobile Hybrid Solution</b> course at BINUS University.
+          </p>
+        </header>
+
+        <div class="side-grid">
+          <article class="side panel reveal">
+            <div class="side__icon" aria-hidden="true">📱</div>
+            <h3>Mobile App Development</h3>
+            <p class="side__meta"><span class="tag tag--cyan">Mobile Hybrid Solution</span><span class="tag tag--green">BINUS University</span></p>
+            <ul class="stack">
+              <li><span>Front End</span>Cross-platform UI with <b>Flutter</b></li>
+              <li><span>Back End</span><b>JavaScript</b> services exchanging <b>JSON</b></li>
+              <li><span>Database</span><b>MySQL</b> / <b>PostgreSQL</b></li>
+              <li><span>Tooling</span>Build, emulate &amp; test in <b>Android Studio</b></li>
+            </ul>
+          </article>
+
+          <article class="side panel reveal">
+            <div class="side__icon" aria-hidden="true">🌐</div>
+            <h3>Web Development</h3>
+            <p class="side__meta"><span class="tag tag--cyan">Full Stack</span><span class="tag tag--green">REST API</span></p>
+            <ul class="stack">
+              <li><span>Front End</span><b>HTML</b>, <b>CSS</b>, <b>JavaScript</b></li>
+              <li><span>Back End</span><b>PHP (Laravel)</b> / <b>Node.js (Express)</b>, <b>REST API</b></li>
+              <li><span>Database</span><b>MySQL</b> / <b>PostgreSQL</b></li>
+              <li><span>Tools</span><b>Git</b>, <b>GitHub</b>, <b>VS Code</b>, <b>Postman</b>, <b>Figma</b></li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subhead reveal">🎙️ Live Streaming <span>— the player-side view</span></h3>
+        <p class="section__sub reveal">
+          Before focusing on game development, I was an <b>active live streamer</b>, which gave me a player-side view of game design,
+          community engagement, and what keeps an audience hooked.
+        </p>
+
+        <div class="side-grid">
+          <article class="stream panel reveal" style="--accent:#FF3B3B">
+            <div class="stream__top">
+              <span class="stream__badge">🚓 GTA V Roleplay</span>
+              <span class="stream__status stream__status--off">⏸ Inactive</span>
+            </div>
+            <p>
+              Previously an active <b>Grand Theft Auto V</b> roleplay streamer on <b>YouTube Live</b>, playing on the
+              <b>PRIME Roleplay Indonesia</b> server — in character and interacting live with the community.
+            </p>
+            <p class="side__meta">
+              <a class="tag tag--red" href="https://www.youtube.com/@acesaga9955" target="_blank" rel="noopener">YouTube Live ↗</a>
+              <span class="tag">PRIME Roleplay Indonesia</span>
+            </p>
+          </article>
+
+          <article class="stream panel reveal" style="--accent:#B91C1C">
+            <div class="stream__top">
+              <span class="stream__badge">🔪 Dead by Daylight</span>
+              <span class="stream__status">TikTok Live</span>
+            </div>
+            <p>
+              Streamed <b>Dead by Daylight</b> on <b>TikTok Live</b> — an asymmetric horror game that later inspired my interest in
+              horror game design, such as <a href="#quests" class="inline-link" data-open-game="last-mile"><i>Last Mile</i></a>.
+            </p>
+            <p class="side__meta">
+              <span class="tag">TikTok Live</span>
+              <span class="tag tag--red">Asymmetric Horror</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section contact" id="contact" data-ach="contact">
+      <div class="container">
+        <div class="contact__box reveal">
+          <div class="contact__coin" aria-hidden="true"><span>★</span></div>
+          <p class="section__kicker section__kicker--center"><span>07</span> Insert Coin</p>
+          <h2 class="contact__title">Ready for <span>Player 2?</span></h2>
+          <p class="contact__lead">
+            Open to <b>internships, junior game programmer roles, game jams, and collaborations</b>. Feel free to reach out!
+          </p>
+
+          <div class="contact__email">
+            <a href="mailto:stevenwilliam6011@gmail.com" class="mono" id="emailText">stevenwilliam6011@gmail.com</a>
+            <button class="btn btn--small" id="copyEmail" type="button">Copy</button>
+          </div>
+
+          <div class="contact__links">
+            <a class="btn btn--primary" href="mailto:stevenwilliam6011@gmail.com">✉ Send an email</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/steven-william-168033440/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn btn--ghost" href="https://acesaga99.itch.io" target="_blank" rel="noopener">itch.io ↗</a>
+            <a class="btn btn--ghost" href="https://github.com/StevenWilliam46" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__over">GAME OVER?</p>
+      <a class="footer__continue" href="#top">PRESS START TO CONTINUE</a>
+      <p class="footer__meta">© <span id="year"></span> Steven William · AceSaga99 — built by hand with HTML, CSS &amp; JS.</p>
+      <p class="footer__secret">psst… ↑ ↑ ↓ ↓ ← → ← → B A</p>
+    </div>
+  </footer>
+
+  <!-- ===================== GAME MODAL ===================== -->
+  <dialog class="modal" id="gameModal" aria-labelledby="modalTitle">
+    <div class="modal__inner" id="modalBody"></div>
+  </dialog>
+
+  <!-- achievement toasts -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
