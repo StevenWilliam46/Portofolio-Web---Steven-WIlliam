@@ -27,6 +27,7 @@
     side:    { icon: "🧩", title: "Side Quester",       desc: "Explored the side quests." },
     contact: { icon: "🪙", title: "Insert Coin",        desc: "Reached the contact screen." },
     konami:  { icon: "👾", title: "Old School",         desc: "Entered the secret code. CRT mode toggled!" },
+    goose:   { icon: "💬", title: "Honk!",              desc: "Said hi to Goose Avenger." },
   };
   const unlocked = new Set();
   const achTotal = Object.keys(ACHIEVEMENTS).length;
@@ -435,4 +436,11 @@
   });
 
   $("#year").textContent = new Date().getFullYear();
+
+  /* expose helpers for the Goose assistant (js/goose.js) */
+  window.Portfolio = {
+    openGame,
+    unlock,
+    toggleCRT: () => document.body.classList.toggle("crt"),
+  };
 })();
