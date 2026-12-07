@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honkai Star Retail — Mobile App Documentation · Steven William</title>
+  <meta name="description" content="Project documentation for Honkai Star Retail: a full-stack Flutter + Node.js/Express shop app with user and admin roles, JWT auth, cart, checkout and order tracking." />
+  <meta name="theme-color" content="#070A12" />
+  <meta property="og:title" content="Honkai Star Retail — Flutter + Express mobile app" />
+  <meta property="og:description" content="Full-stack mobile shop app: Flutter front end, Node.js/Express REST API, JWT auth, admin dashboard." />
+  <meta property="og:image" content="../assets/img/hsr/catalog.webp" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23070A12'/><path d='M8 11h16v10H8z' fill='none' stroke='%2300F7FF' stroke-width='2'/><rect x='11' y='15' width='4' height='2' fill='%2300F7FF'/><rect x='12' y='14' width='2' height='4' fill='%2300F7FF'/><circle cx='20' cy='15' r='1.2' fill='%2300F7FF'/><circle cx='22' cy='17' r='1.2' fill='%2300F7FF'/></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/project.css" />
+</head>
+<body class="doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__xp" aria-hidden="true"><span id="xpBar"></span></div>
+    <div class="nav__inner container">
+      <a class="nav__logo" href="../index.html" aria-label="Back to portfolio">
+        <span class="nav__logo-mark">SW</span>
+        <span class="nav__logo-text">AceSaga<b>99</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Documentation">
+        <a href="#overview" data-nav>Overview</a>
+        <a href="#screens" data-nav>Screens</a>
+        <a href="#architecture" data-nav>Architecture</a>
+        <a href="#api" data-nav>API</a>
+        <a href="#run" data-nav>Run it</a>
+        <a href="../index.html#side" class="nav__cta">← Portfolio</a>
+      </nav>
+      <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="doc-hero">
+      <div class="container doc-hero__grid">
+        <div class="doc-hero__copy">
+          <p class="crumbs"><a href="../index.html">Portfolio</a> / <a href="../index.html#side">Side Quests</a> / <span>Mobile App</span></p>
+          <p class="section__kicker"><span>APP</span> Project Documentation</p>
+          <h1 class="doc-hero__title">Honkai <span>Star Retail</span></h1>
+          <p class="doc-hero__tag">“The supply shop for every Trailblazer.”</p>
+          <p class="doc-hero__lead">
+            A <b>full-stack mobile shop app</b> built for the <b>Mobile Hybrid Solution</b> lab at BINUS University.
+            Players browse and buy in-game items from <i>Honkai: Star Rail</i> — Light Cones, Stellar Jade, Relics and more —
+            while admins manage stock and process orders. <b>Flutter</b> on the front end, a <b>Node.js / Express REST API</b> on the back end.
+          </p>
+          <div class="doc-hero__tags">
+            <span class="tag tag--cyan">Flutter · Dart</span>
+            <span class="tag tag--green">Node.js · Express 5</span>
+            <span class="tag tag--amber">REST API · JWT</span>
+            <span class="tag">Provider</span>
+            <span class="tag">Solo · Full Stack</span>
+          </div>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/StevenWilliam46/Honkai-Star-Retail-Front-End" target="_blank" rel="noopener">GitHub repo ↗</a>
+            <a class="btn btn--ghost" href="#screens">See the screens</a>
+          </div>
+        </div>
+        <div class="doc-hero__phones" aria-hidden="true">
+          <figure class="phone phone--back-l"><img src="../assets/img/hsr/login.webp" alt="" /></figure>
+          <figure class="phone phone--front"><img src="../assets/img/hsr/catalog.webp" alt="" /></figure>
+          <figure class="phone phone--back-r"><img src="../assets/img/hsr/admin-dashboard.webp" alt="" /></figure>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="factbar">
+          <div><dt>Type</dt><dd>Mobile e-commerce app</dd></div>
+          <div><dt>Course</dt><dd>Mobile Hybrid Solution · BINUS</dd></div>
+          <div><dt>Role</dt><dd>Solo · front end + back end</dd></div>
+          <div><dt>Platforms</dt><dd>Android · iOS · Web · Desktop</dd></div>
+          <div><dt>Code</dt><dd>~7.5k lines Dart · Node API</dd></div>
+          <div><dt>Tests</dt><dd>8 automated API tests</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== TOC ===================== -->
+    <div class="container doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc__title">On this page</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screens">Screens</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#flows">Key flows</a></li>
+          <li><a href="#data">Data model</a></li>
+          <li><a href="#api">REST API</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#testing">Testing</a></li>
+          <li><a href="#structure">Project structure</a></li>
+          <li><a href="#run">How to run</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ol>
+      </aside>
+
+      <div class="doc-body">
+
+        <!-- ============ 01 OVERVIEW ============ -->
+        <section class="doc-sec" id="overview">
+          <p class="section__kicker"><span>01</span> Overview</p>
+          <h2>What is Honkai Star Retail?</h2>
+          <p>
+            Honkai Star Retail is a <b>fan-themed shop app</b>: a storefront where a “Trailblazer” can buy in-game supplies from
+            <i>Honkai: Star Rail</i>. It was built as the project for the <b>Lab Mobile Hybrid Solution</b> course, whose goal is a
+            complete mobile app with a real back end — not just screens with dummy data.
+          </p>
+          <p>The app has <b>two kinds of users</b>, chosen at login:</p>
+          <div class="cards-2">
+            <div class="mini panel">
+              <h3>👤 User <small>“Trailblazer”</small></h3>
+              <p>Browses the catalog, adds items to the cart, checks out, tracks orders, and sees a profile with level &amp; collection.</p>
+            </div>
+            <div class="mini panel">
+              <h3>🛡️ Admin <small>“Conductor”</small></h3>
+              <p>Sees a sales dashboard, adds / edits / deletes products, and moves orders through their status steps.</p>
+            </div>
+          </div>
+          <p>
+            Everything the app shows comes from a <b>Node.js / Express REST API</b>: accounts, products, stock, carts turned into orders,
+            and the admin statistics. The UI is styled after the game’s look — deep-space navy, gold trims, star rarity and
+            train-themed names (<i>Supply Shop</i>, <i>Train Cargo</i>, <i>Journey Log</i>, <i>Passenger Card</i>, <i>Depot</i>).
+          </p>
+          <p class="note">
+            ⓘ Fan project for coursework. <i>Honkai: Star Rail</i> and its item art belong to HOYOVERSE; product images are loaded from the
+            community <a href="https://github.com/Mar-7th/StarRailRes" target="_blank" rel="noopener">StarRailRes</a> asset repository.
+            No real payments are processed.
+          </p>
+        </section>
+
+        <!-- ============ 02 FEATURES ============ -->
+        <section class="doc-sec" id="features">
+          <p class="section__kicker"><span>02</span> Features</p>
+          <h2>What the app can do</h2>
+          <div class="cards-2">
+            <div class="panel feat">
+              <h3>👤 User side</h3>
+              <ul class="checks">
+                <li><b>Register &amp; log in</b> — with a User / Admin switch and tap-to-fill demo accounts.</li>
+                <li><b>Stay logged in</b> — the session is restored from a saved token on app start.</li>
+                <li><b>Supply Shop catalog</b> — featured banner, search box, and filter chips per item type.</li>
+                <li><b>Star rarity</b> — every item gets ★3 / ★4 / ★5 from its price, like gacha tiers.</li>
+                <li><b>Product sheet</b> — art, description, price, live stock, quantity stepper, add to cart.</li>
+                <li><b>Train Cargo cart</b> — change quantities, remove, clear; subtotal + 10% tax + total.</li>
+                <li><b>Checkout</b> — the server checks stock for every item and creates the order.</li>
+                <li><b>Journey Log</b> — orders with status counters and filters; cancel while still pending.</li>
+                <li><b>Passenger Card</b> — level &amp; EXP bar, stats (orders, items, spent), collection strip, recent orders, editable display name.</li>
+              </ul>
+            </div>
+            <div class="panel feat">
+              <h3>🛡️ Admin side</h3>
+              <ul class="checks">
+                <li><b>Depot dashboard</b> — revenue from completed orders, total &amp; pending orders, product count, sold-out and low-stock alerts.</li>
+                <li><b>Best sellers</b> — top 5 products by quantity sold, drawn as bars.</li>
+                <li><b>Product list</b> — search and filter by type, with edit and delete on each item.</li>
+                <li><b>Add / edit product</b> — form with a <b>live preview card</b>; empty image falls back to the type’s in-game icon.</li>
+                <li><b>Order management</b> — tabs per status; move orders Pending → Processing → Completed, or cancel.</li>
+                <li><b>Badge counters</b> — pending orders shown on the Orders tab.</li>
+                <li><b>Role protection</b> — admin screens and endpoints are blocked for normal users.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 03 SCREENS ============ -->
+        <section class="doc-sec" id="screens">
+          <p class="section__kicker"><span>03</span> Screens</p>
+          <h2>A tour of the app</h2>
+          <p>Real screenshots from the running app (Flutter build + the Express API). Tap a screen to enlarge it.</p>
+
+          <div class="tabs shot-tabs" role="tablist">
+            <button class="tab" role="tab" aria-selected="true" data-shots="user" type="button">👤 User <small>6</small></button>
+            <button class="tab" role="tab" aria-selected="false" data-shots="admin" type="button">🛡️ Admin <small>3</small></button>
+          </div>
+
+          <div class="shots" data-group="user">
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/hsr/login.webp" alt="Login screen with User/Admin switch and demo accounts" loading="lazy" /></button>
+              <figcaption><b>Login</b>Role switch, animated train emblem, and demo accounts you can tap to fill.</figcaption></figure>
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/hsr/catalog.webp" alt="Supply Shop catalog" loading="lazy" /></button>
+              <figcaption><b>Supply Shop</b>Featured item, search, type filters and rarity-tinted product cards.</figcaption></figure>
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/hsr/product.webp" alt="Product detail sheet" loading="lazy" /></button>
+              <figcaption><b>Product sheet</b>Bottom sheet with art, stars, price, live stock and a quantity stepper.</figcaption></figure>
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/hsr/cart.webp" alt="Train Cargo cart" loading="lazy" /></button>
+              <figcaption><b>Train Cargo</b>Cart with per-item quantity, subtotal, 10% tax and checkout.</figcaption></figure>
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/hsr/orders.webp" alt="Journey Log order history" loading="lazy" /></button>
+              <figcaption><b>Journey Log</b>Order history with status counters and filter chips.</figcaption></figure>
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/hsr/profile.webp" alt="Passenger Card profile" loading="lazy" /></button>
+              <figcaption><b>Passenger Card</b>Level &amp; EXP from orders, stats, collection and recent orders.</figcaption></figure>
+          </div>
+
+          <div class="shots" data-group="admin" hidden>
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/hsr/admin-dashboard.webp" alt="Admin Depot dashboard" loading="lazy" /></button>
+              <figcaption><b>Depot dashboard</b>Revenue, orders, stock alerts, best sellers and the product list.</figcaption></figure>
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/hsr/admin-form.webp" alt="Admin new product form" loading="lazy" /></button>
+              <figcaption><b>Product form</b>Create or edit a product with a live preview card and auto rarity.</figcaption></figure>
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/hsr/admin-orders.webp" alt="Admin order management" loading="lazy" /></button>
+              <figcaption><b>Order management</b>Orders grouped by status, ready to be processed or completed.</figcaption></figure>
+          </div>
+        </section>
+
+        <!-- ============ 04 ARCHITECTURE ============ -->
+        <section class="doc-sec" id="architecture">
+          <p class="section__kicker"><span>04</span> Architecture</p>
+          <h2>How the pieces fit together</h2>
+          <p>
+            The app is split into a <b>client</b> (Flutter) and a <b>server</b> (Express). They talk only through HTTP + JSON, so the
+            same API could serve a web or desktop client too.
+          </p>
+
+          <div class="arch" role="img" aria-label="Architecture: Flutter screens use Provider services, which call the ApiClient over HTTP to Express routes guarded by auth middleware, which read and write a JSON database file.">
+            <div class="arch__col">
+              <p class="arch__label">📱 Flutter app</p>
+              <div class="arch__box arch__box--ui"><b>Screens</b><span>Login · Shop · Cart · Orders · Profile · Admin</span></div>
+              <div class="arch__arrow">⇣ <small>context.watch / read</small></div>
+              <div class="arch__box arch__box--state"><b>Provider services</b><span>AuthService · ResourceService · CartService · OrderService</span></div>
+              <div class="arch__arrow">⇣</div>
+              <div class="arch__box arch__box--net"><b>ApiClient</b><span>http · JSON · Bearer token · 401 → logout</span></div>
+              <div class="arch__side"><b>SharedPreferences</b><span>saved login token</span></div>
+            </div>
+
+            <div class="arch__wire">
+              <span>HTTP / JSON</span>
+              <i></i>
+              <small>Authorization: Bearer &lt;JWT&gt;</small>
+            </div>
+
+            <div class="arch__col">
+              <p class="arch__label">🖥️ Node.js API</p>
+              <div class="arch__box arch__box--net"><b>Express app</b><span>cors · JSON body · error handler</span></div>
+              <div class="arch__arrow">⇣</div>
+              <div class="arch__box arch__box--state"><b>Middleware</b><span>requireAuth (JWT) · requireAdmin (role)</span></div>
+              <div class="arch__arrow">⇣</div>
+              <div class="arch__box arch__box--ui"><b>Routes</b><span>/auth · /resources · /orders · /stats</span></div>
+              <div class="arch__arrow">⇣</div>
+              <div class="arch__box arch__box--db"><b>db.json</b><span>users · resources · orders — seeded on first start</span></div>
+            </div>
+          </div>
+
+          <div class="cards-3">
+            <div class="mini panel"><h3>State with Provider</h3><p>Each service is a <code>ChangeNotifier</code>. Screens rebuild automatically when data changes — e.g. the cart badge updates the moment an item is added.</p></div>
+            <div class="mini panel"><h3>One HTTP client</h3><p><code>ApiClient</code> adds the token to every request, turns error replies into readable messages, and logs the user out on a <code>401</code>.</p></div>
+            <div class="mini panel"><h3>AuthGate</h3><p>The first screen decides where to go: splash while restoring, Login if signed out, <b>Admin menu</b> for admins, <b>Home</b> for users.</p></div>
+          </div>
+        </section>
+
+        <!-- ============ 05 STACK ============ -->
+        <section class="doc-sec" id="stack">
+          <p class="section__kicker"><span>05</span> Tech stack</p>
+          <h2>Tools &amp; libraries</h2>
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead><tr><th>Layer</th><th>Technology</th><th>Used for</th></tr></thead>
+              <tbody>
+                <tr><td>Front end</td><td><b>Flutter</b> · Dart 3</td><td>Cross-platform UI (Android, iOS, web, desktop)</td></tr>
+                <tr><td></td><td><code>provider</code></td><td>App state: auth, products, cart, orders</td></tr>
+                <tr><td></td><td><code>http</code></td><td>Calling the REST API</td></tr>
+                <tr><td></td><td><code>shared_preferences</code></td><td>Remembering the login token</td></tr>
+                <tr><td></td><td><code>google_fonts</code></td><td>Typography</td></tr>
+                <tr><td>Back end</td><td><b>Node.js 18+</b> · <b>Express 5</b></td><td>REST API server</td></tr>
+                <tr><td></td><td><code>jsonwebtoken</code></td><td>Signing / verifying login tokens (JWT)</td></tr>
+                <tr><td></td><td><code>bcryptjs</code></td><td>Hashing passwords</td></tr>
+                <tr><td></td><td><code>cors</code></td><td>Letting the web build call the API</td></tr>
+                <tr><td>Database</td><td>JSON file (<code>data/db.json</code>)</td><td>Users, products and orders; auto-seeded</td></tr>
+                <tr><td>Testing</td><td><code>node:test</code></td><td>Automated API tests</td></tr>
+                <tr><td>Tools</td><td>Android Studio · VS Code · Git / GitHub · Postman</td><td>Emulator, coding, version control, API checks</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ 06 FLOWS ============ -->
+        <section class="doc-sec" id="flows">
+          <p class="section__kicker"><span>06</span> Key flows</p>
+          <h2>What happens behind the buttons</h2>
+
+          <h3 class="h3">🛒 Checkout</h3>
+          <ol class="steps">
+            <li><b>Cart → API.</b> The app sends <code>POST /api/orders</code> with <code>{ items: [{ resourceId, quantity }] }</code>.</li>
+            <li><b>Merge &amp; validate.</b> Duplicate items are merged; every quantity must be a whole number ≥ 1.</li>
+            <li><b>Check all stock first.</b> If <i>any</i> item is short, the whole order is rejected — nothing is deducted (all-or-nothing).</li>
+            <li><b>Deduct &amp; price.</b> Stock is reduced, then subtotal, <b>10% tax</b> and total are calculated on the server.</li>
+            <li><b>Order created</b> with status <span class="pill pill--amber">Pending</span> and an ID like <code>PO-20261207-…</code>; the cart is cleared.</li>
+          </ol>
+
+          <h3 class="h3">📦 Order status lifecycle</h3>
+          <div class="flow" aria-label="Pending to Processing to Completed. Pending or Processing can become Cancelled.">
+            <span class="pill pill--amber">Pending</span><i>→</i>
+            <span class="pill pill--blue">Processing</span><i>→</i>
+            <span class="pill pill--green">Completed</span>
+          </div>
+          <div class="flow flow--sub">
+            <span class="pill pill--amber">Pending</span><i>or</i><span class="pill pill--blue">Processing</span><i>→</i>
+            <span class="pill pill--red">Cancelled</span> <small>stock is put back</small>
+          </div>
+          <ul class="checks">
+            <li><b>Users</b> can cancel their own order only while it is <i>Pending</i>.</li>
+            <li><b>Admins</b> move orders forward; invalid jumps (e.g. Completed → Pending) are refused with <code>409</code>.</li>
+            <li><b>Revenue</b> on the dashboard counts only <i>Completed</i> orders.</li>
+          </ul>
+
+          <h3 class="h3">⭐ Rarity from price</h3>
+          <div class="rarity">
+            <div><span class="stars s5">★★★★★</span><b>≥ Rp 250,000</b></div>
+            <div><span class="stars s4">★★★★</span><b>≥ Rp 50,000</b></div>
+            <div><span class="stars s3">★★★</span><b>below that</b></div>
+          </div>
+          <p>Rarity is computed in the <code>Resource</code> model, so cards, the product sheet and the admin preview all agree automatically.</p>
+
+          <h3 class="h3">🎖️ Passenger level</h3>
+          <p>The profile turns shopping into progression: the user gains <b>one level for every 2 orders</b> that weren’t cancelled, with an EXP bar showing progress (“1 more order to LV 3”), and the collection strip shows every distinct item they’ve obtained.</p>
+        </section>
+
+        <!-- ============ 07 DATA ============ -->
+        <section class="doc-sec" id="data">
+          <p class="section__kicker"><span>07</span> Data model</p>
+          <h2>What is stored</h2>
+          <div class="cards-3">
+            <div class="panel model">
+              <h3>User</h3>
+              <ul><li><code>id</code></li><li><code>name</code></li><li><code>email</code></li><li><code>passwordHash</code> <small>bcrypt</small></li><li><code>role</code> <small>user | admin</small></li><li><code>createdAt</code></li></ul>
+            </div>
+            <div class="panel model">
+              <h3>Resource <small>(product)</small></h3>
+              <ul><li><code>id</code></li><li><code>name</code></li><li><code>type</code> <small>one of 6</small></li><li><code>description</code></li><li><code>price</code> <small>Rupiah</small></li><li><code>stock</code></li><li><code>image</code></li></ul>
+            </div>
+            <div class="panel model">
+              <h3>Order</h3>
+              <ul><li><code>id</code> <small>PO-…</small></li><li><code>userId</code> · <code>userName</code></li><li><code>items[]</code> <small>name, price, qty, subtotal</small></li><li><code>subtotal</code> · <code>tax</code> · <code>total</code></li><li><code>status</code></li><li><code>createdAt</code></li></ul>
+            </div>
+          </div>
+          <p><b>Product types:</b> Light Cone · Stellar Jade · Trailblaze Power · Relics · Credits · Honkai Star Rail Pass.
+            Order items keep a <b>snapshot</b> of name and price, so old orders stay correct even if a product is edited later.</p>
+        </section>
+
+        <!-- ============ 08 API ============ -->
+        <section class="doc-sec" id="api">
+          <p class="section__kicker"><span>08</span> REST API</p>
+          <h2>Endpoints</h2>
+          <p>Base URL <code>http://localhost:3000/api</code>. Protected routes need <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+          <div class="table-wrap">
+            <table class="dtable dtable--api">
+              <thead><tr><th>Method</th><th>Path</th><th>Access</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/health</code></td><td>public</td><td>Health check</td></tr>
+                <tr><td><span class="m m--post">POST</span></td><td><code>/auth/register</code></td><td>public</td><td>Create account → token + user</td></tr>
+                <tr><td><span class="m m--post">POST</span></td><td><code>/auth/login</code></td><td>public</td><td>Log in → token + user</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/auth/me</code></td><td>user</td><td>Current user from the token</td></tr>
+                <tr><td><span class="m m--patch">PATCH</span></td><td><code>/auth/me</code></td><td>user</td><td>Change display name</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/resources?type=&amp;q=</code></td><td>public</td><td>List products, filter by type, search</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/resources/types</code></td><td>public</td><td>List product types</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/resources/:id</code></td><td>public</td><td>Product details</td></tr>
+                <tr><td><span class="m m--post">POST</span></td><td><code>/resources</code></td><td>admin</td><td>Create product</td></tr>
+                <tr><td><span class="m m--put">PUT</span></td><td><code>/resources/:id</code></td><td>admin</td><td>Update product</td></tr>
+                <tr><td><span class="m m--del">DELETE</span></td><td><code>/resources/:id</code></td><td>admin</td><td>Delete product</td></tr>
+                <tr><td><span class="m m--post">POST</span></td><td><code>/orders</code></td><td>user</td><td>Checkout (stock checked &amp; deducted)</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/orders</code></td><td>user</td><td>Own orders (admin: all orders)</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/orders/:id</code></td><td>user</td><td>Order details</td></tr>
+                <tr><td><span class="m m--post">POST</span></td><td><code>/orders/:id/cancel</code></td><td>user</td><td>Cancel a pending order, restore stock</td></tr>
+                <tr><td><span class="m m--patch">PATCH</span></td><td><code>/orders/:id/status</code></td><td>admin</td><td>Advance or cancel an order</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/stats</code></td><td>admin</td><td>Dashboard summary</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <details class="code">
+            <summary>Example: log in and check out</summary>
+<pre><code><span class="c">// 1) log in</span>
+POST /api/auth/login
+{ "email": "user@honkai.com", "password": "User1234!" }
+<span class="c">→ 200</span> { "token": "eyJhbGciOi…", "user": { "id": "u-2", "name": "March Seventh", "role": "user" } }
+
+<span class="c">// 2) checkout with the token</span>
+POST /api/orders
+Authorization: Bearer eyJhbGciOi…
+{ "items": [ { "resourceId": "r-1", "quantity": 1 }, { "resourceId": "r-2", "quantity": 2 } ] }
+<span class="c">→ 201</span> { "order": { "id": "PO-20261207-…", "status": "Pending", "subtotal": …, "tax": …, "total": … } }
+
+<span class="c">// not enough stock → 409, nothing is deducted</span></code></pre>
+          </details>
+        </section>
+
+        <!-- ============ 09 SECURITY ============ -->
+        <section class="doc-sec" id="security">
+          <p class="section__kicker"><span>09</span> Security</p>
+          <h2>Keeping accounts and admin tools safe</h2>
+          <div class="cards-2">
+            <div class="mini panel"><h3>🔒 Hashed passwords</h3><p>Passwords are hashed with <b>bcrypt</b> (10 salt rounds) — the plain password is never stored.</p></div>
+            <div class="mini panel"><h3>🎫 JWT sessions</h3><p>Login returns a signed token (valid 7 days). The secret comes from <code>JWT_SECRET</code> in production.</p></div>
+            <div class="mini panel"><h3>🛡️ Role checks on the server</h3><p><code>requireAdmin</code> guards every admin route, so hiding buttons in the app is not the only protection.</p></div>
+            <div class="mini panel"><h3>🚪 Auto logout</h3><p>If the server answers <code>401</code> (expired token), the app clears the session and returns to Login.</p></div>
+          </div>
+        </section>
+
+        <!-- ============ 10 TESTING ============ -->
+        <section class="doc-sec" id="testing">
+          <p class="section__kicker"><span>10</span> Testing</p>
+          <h2>Automated API tests</h2>
+          <p>Run with <code>npm test</code> (Node’s built-in test runner) against a temporary database:</p>
+          <ol class="tests">
+            <li><code>GET /api</code> lists the endpoints</li>
+            <li>Login fails with a wrong password</li>
+            <li>Register, then <code>/auth/me</code> returns the new user</li>
+            <li>A regular user cannot add products</li>
+            <li>Admin can create, update and delete a product</li>
+            <li>Checkout deducts stock, cancel restores it</li>
+            <li>A user can change their display name</li>
+            <li>Seed products use in-game icons; a new product without an image gets its type icon</li>
+          </ol>
+        </section>
+
+        <!-- ============ 11 STRUCTURE ============ -->
+        <section class="doc-sec" id="structure">
+          <p class="section__kicker"><span>11</span> Project structure</p>
+          <h2>Where things live</h2>
+          <div class="cards-2">
+<pre class="tree"><b>lib/</b>  <span class="c">— Flutter app</span>
+├─ main.dart          <span class="c">providers + AuthGate</span>
+├─ models/models.dart <span class="c">User, Resource, CartItem, Order</span>
+├─ services/
+│  ├─ api_client.dart <span class="c">HTTP + token</span>
+│  └─ services.dart   <span class="c">Auth/Resource/Cart/Order</span>
+├─ routes/app_routes.dart
+├─ screens/
+│  ├─ login · register
+│  ├─ home <span class="c">(user tabs)</span> · admin_menu
+│  ├─ catalog · cart · purchase
+│  └─ profile
+├─ Admin/
+│  ├─ admin_Dashboard.dart
+│  ├─ admin_orders.dart
+│  └─ AdminResource_form.dart
+├─ theme/app_theme.dart <span class="c">colors, text</span>
+└─ widgets/widgets.dart <span class="c">shared UI</span></pre>
+<pre class="tree"><b>backend/</b>  <span class="c">— Node.js API</span>
+├─ src/
+│  ├─ server.js   <span class="c">starts on PORT</span>
+│  ├─ app.js      <span class="c">express setup</span>
+│  ├─ config.js   <span class="c">env, tax rate</span>
+│  ├─ db.js       <span class="c">JSON file store</span>
+│  ├─ seed.js     <span class="c">demo data</span>
+│  ├─ errors.js
+│  ├─ middleware/auth.js
+│  └─ routes/
+│     ├─ auth.js
+│     ├─ resources.js
+│     ├─ orders.js
+│     └─ stats.js
+├─ data/db.json   <span class="c">created on start</span>
+└─ test/api.test.js</pre>
+          </div>
+        </section>
+
+        <!-- ============ 12 RUN ============ -->
+        <section class="doc-sec" id="run">
+          <p class="section__kicker"><span>12</span> How to run</p>
+          <h2>Run it locally</h2>
+          <div class="cards-2">
+            <div>
+              <h3 class="h3">1 · Start the API</h3>
+<pre class="cmd"><code>cd backend
+npm install
+npm start        <span class="c"># http://localhost:3000/api</span>
+npm test         <span class="c"># run the API tests</span>
+npm run seed     <span class="c"># reset demo data</span></code></pre>
+            </div>
+            <div>
+              <h3 class="h3">2 · Start the app</h3>
+<pre class="cmd"><code>flutter pub get
+flutter run
+
+<span class="c"># physical phone: use your PC's IP</span>
+flutter run --dart-define=API_URL=http://192.168.1.10:3000/api</code></pre>
+            </div>
+          </div>
+          <p>The app picks the API address automatically: <code>10.0.2.2:3000</code> on the Android emulator, <code>localhost:3000</code> on web, desktop and the iOS simulator.</p>
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead><tr><th>Demo account</th><th>Email</th><th>Password</th></tr></thead>
+              <tbody>
+                <tr><td>Admin</td><td><code>admin@honkai.com</code></td><td><code>Admin123!</code></td></tr>
+                <tr><td>User</td><td><code>user@honkai.com</code></td><td><code>User1234!</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ 13 LEARNED ============ -->
+        <section class="doc-sec" id="learned">
+          <p class="section__kicker"><span>13</span> Takeaways</p>
+          <h2>What I learned</h2>
+          <ul class="checks">
+            <li><b>Designing an API first</b> — agreeing on JSON shapes made the Flutter side simple to build.</li>
+            <li><b>Keeping rules on the server</b> — stock, prices, tax and roles are decided by the API, never trusted from the app.</li>
+            <li><b>State management with Provider</b> — one source of truth for auth, cart and orders across many screens.</li>
+            <li><b>Game UX in a normal app</b> — rarity stars, levels and themed names make shopping feel like part of the game.</li>
+            <li><b>Testing the back end</b> — automated tests re-check the stock and permission rules every time the API changes.</li>
+          </ul>
+          <div class="doc-cta panel">
+            <div>
+              <h3>Want to see the code?</h3>
+              <p>The Flutter app and the API are on GitHub.</p>
+            </div>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="https://github.com/StevenWilliam46/Honkai-Star-Retail-Front-End" target="_blank" rel="noopener">Open repo ↗</a>
+              <a class="btn btn--ghost" href="../index.html#contact">Contact me</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__continue" href="../index.html">◂ BACK TO PORTFOLIO</a>
+      <p class="footer__meta">© <span id="year"></span> Steven William · AceSaga99</p>
+    </div>
+  </footer>
+
+  <dialog class="zoom" id="zoom" aria-label="Screenshot">
+    <button class="modal__close" type="button" data-close aria-label="Close">✕</button>
+    <img id="zoomImg" alt="" />
+  </dialog>
+
+  <script src="../js/project.js"></script>
+</body>
+</html>

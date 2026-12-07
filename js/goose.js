@@ -206,6 +206,26 @@
       }),
     },
     {
+      id: "hsr",
+      test: (t) => (/honkai|star ?retail|star ?rail|hsr|trailblazer|stellar jade|light cone|toko game|shop app|aplikasi (mobile|toko)|mobile (app|project)|flutter (app|project)/i.test(t) ? "hsr" : null),
+      weight: 4,
+      reply: () => ({
+        html: L(
+          `<p>📱 <b>Honkai Star Retail</b> — Steven's full-stack mobile app, built solo for the <i>Mobile Hybrid Solution</i> lab.</p>
+           <p>It's a shop for <i>Honkai: Star Rail</i> items (Light Cones, Stellar Jade, Relics…). <b>Users</b> browse, add to cart, check out and track orders; <b>admins</b> get a sales dashboard, product CRUD and order processing.</p>
+           <ul><li><b>Front end:</b> Flutter + Provider</li><li><b>Back end:</b> Node.js / Express REST API (17 endpoints)</li><li><b>Security:</b> JWT login, bcrypt passwords, admin-only routes</li><li><b>Tests:</b> 8 automated API tests</li></ul>`,
+          `<p>📱 <b>Honkai Star Retail</b> — aplikasi mobile full-stack buatan Steven (solo) untuk lab <i>Mobile Hybrid Solution</i>.</p>
+           <p>Isinya toko item <i>Honkai: Star Rail</i> (Light Cone, Stellar Jade, Relic…). <b>User</b> bisa lihat katalog, isi keranjang, checkout, dan lacak pesanan; <b>admin</b> punya dashboard penjualan, kelola produk, dan proses pesanan.</p>
+           <ul><li><b>Front end:</b> Flutter + Provider</li><li><b>Back end:</b> Node.js / Express REST API (17 endpoint)</li><li><b>Keamanan:</b> login JWT, password bcrypt, route khusus admin</li><li><b>Tes:</b> 8 tes API otomatis</li></ul>`
+        ),
+        actions: [
+          ext(L("📖 Full documentation", "📖 Dokumentasi lengkap"), "projects/honkai-star-retail.html"),
+          run(L("See it on this page", "Lihat di halaman ini"), go("#hsr")),
+          ext("GitHub ↗", "https://github.com/StevenWilliam46/Honkai-Star-Retail-Front-End"),
+        ],
+      }),
+    },
+    {
       id: "mobileweb",
       keys: /mobile|flutter|android|web|website|laravel|php|express|node|full ?stack|backend|front ?end|database|mysql|postgre|rest|api/i,
       reply: () => ({
@@ -217,7 +237,10 @@
            <ul><li>📱 <b>Mobile:</b> ${skillNames("Mobile")} — dilatih lewat mata kuliah <i>Mobile Hybrid Solution</i> di BINUS.</li>
            <li>🌐 <b>Web:</b> ${skillNames("Web")}.</li></ul>`
         ),
-        actions: [run(L("See Side Quests", "Lihat Side Quests"), go("#side"))],
+        actions: [
+          ext(L("📱 Honkai Star Retail docs", "📱 Dokumentasi Honkai Star Retail"), "projects/honkai-star-retail.html"),
+          run(L("See Side Quests", "Lihat Side Quests"), go("#side")),
+        ],
       }),
     },
     {
@@ -406,7 +429,7 @@
         if (a.href) {
           const el = document.createElement("a");
           el.href = a.href; el.textContent = a.label;
-          if (!a.href.startsWith("mailto:")) { el.target = "_blank"; el.rel = "noopener"; }
+          if (/^https?:/.test(a.href)) { el.target = "_blank"; el.rel = "noopener"; }
           bar.appendChild(el);
         } else {
           const el = document.createElement("button");
