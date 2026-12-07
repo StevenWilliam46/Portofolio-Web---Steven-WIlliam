@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkedIn Thumbnail â€” Steven William</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070a12; --line:rgba(0,247,255,.14); --line-strong:rgba(0,247,255,.4);
+    --cyan:#00f7ff; --cyan-2:#22d3ee; --green:#10b981; --amber:#f5b544;
+    --text:#e6f1ff; --muted:#8193ae; --dim:#4b5b75;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:627px;overflow:hidden;background:var(--bg)}
+  .frame{
+    position:relative;width:1200px;height:627px;overflow:hidden;
+    background:
+      radial-gradient(700px 420px at 18% 30%, rgba(0,247,255,.10), transparent 70%),
+      radial-gradient(600px 500px at 85% 70%, rgba(14,116,144,.22), transparent 70%),
+      var(--bg);
+    font-family:"DM Sans",system-ui,sans-serif;color:var(--text);
+  }
+  /* grid floor */
+  .grid{position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 90% 80% at 50% 50%, #000 20%, transparent 85%);
+    opacity:.45}
+  .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+  .stars i{position:absolute;width:2px;height:2px;background:#9feeff;border-radius:50%;opacity:.6}
+
+  /* top bar */
+  .top{position:absolute;top:34px;left:56px;right:56px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:12px;font-family:"Chakra Petch";font-weight:700;font-size:22px}
+  .logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--cyan);color:#041018;font-family:"Silkscreen";font-size:14px;font-weight:400}
+  .status{display:flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(16,185,129,.45);border-radius:999px;background:rgba(16,185,129,.08);
+    font-family:"JetBrains Mono";font-size:14px;color:#9ff3d1;font-weight:600}
+  .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+
+  /* left content */
+  .left{position:absolute;left:56px;top:118px;width:640px}
+  .kicker{font-family:"Silkscreen";font-size:15px;letter-spacing:3px;color:var(--cyan-2);margin-bottom:14px}
+  h1{font-family:"Chakra Petch";font-weight:700;line-height:.9;font-size:112px;letter-spacing:-1px}
+  h1 .w{color:var(--cyan);text-shadow:0 0 28px rgba(0,247,255,.55),0 0 2px var(--cyan)}
+  .role{margin-top:22px;font-family:"Chakra Petch";font-weight:600;font-size:30px;color:var(--text)}
+  .role span{color:var(--cyan)}
+  .role .cur{display:inline-block;width:14px;height:28px;background:var(--cyan);vertical-align:-4px;margin-left:6px}
+  .chips{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .chip{padding:9px 15px;border:1px solid var(--line-strong);border-radius:8px;background:rgba(0,247,255,.06);
+    font-family:"JetBrains Mono";font-weight:600;font-size:15px;color:#c9f7ff}
+  .chip em{font-style:normal;color:var(--muted);font-weight:400}
+
+  /* right card */
+  .card{position:absolute;right:56px;top:100px;width:400px;height:420px;border-radius:18px;
+    border:1px solid var(--line-strong);
+    background:linear-gradient(160deg,rgba(13,28,40,.92),rgba(9,16,27,.92));
+    box-shadow:0 0 0 1px rgba(0,247,255,.05),0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(0,247,255,.12);
+    padding:24px 26px}
+  .card-head{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:13px;color:var(--muted)}
+  .card-head .on{color:var(--green)}
+  .avatar{margin:18px auto 0;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;position:relative;
+    background:conic-gradient(var(--cyan) 0 78%, rgba(0,247,255,.12) 78% 100%);box-shadow:0 0 30px rgba(0,247,255,.35)}
+  .avatar::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#0a1622}
+  .avatar span{position:relative;z-index:1;font-family:"Silkscreen";font-size:30px;color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+  .name{text-align:center;margin-top:14px;font-family:"Chakra Petch";font-weight:700;font-size:26px}
+  .handle{text-align:center;font-family:"JetBrains Mono";font-size:14px;color:var(--cyan-2);margin-top:2px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .stats div{padding:9px 13px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats div:nth-child(2n){border-right:0}
+  .stats div:nth-last-child(-n+2){border-bottom:0}
+  .stats small{display:block;font-family:"JetBrains Mono";font-size:10px;letter-spacing:1px;color:var(--dim)}
+  .stats b{font-size:14.5px;font-weight:700}
+  .quest{margin-top:14px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .quest b{font-family:"JetBrains Mono";color:var(--amber);font-weight:600}
+  .bar{margin-top:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+  .bar i{display:block;height:100%;width:80%;background:repeating-linear-gradient(90deg,var(--amber) 0 10px,#d99a2b 10px 12px)}
+
+  /* bottom */
+  .bottom{position:absolute;left:56px;right:56px;bottom:34px;display:flex;align-items:center;justify-content:space-between}
+  .games{display:flex;gap:18px;font-family:"JetBrains Mono";font-size:14px;color:var(--muted)}
+  .games b{color:var(--text);font-weight:600}
+  .cta{display:flex;align-items:center;gap:10px;padding:11px 20px;border-radius:8px;background:var(--cyan);color:#041018;
+    font-family:"Chakra Petch";font-weight:700;font-size:17px;letter-spacing:.5px;box-shadow:0 0 26px rgba(0,247,255,.45)}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="grid"></div>
+  <div class="stars">
+    <i style="left:120px;top:90px"></i><i style="left:430px;top:60px"></i><i style="left:680px;top:140px"></i>
+    <i style="left:760px;top:560px"></i><i style="left:520px;top:520px"></i><i style="left:1150px;top:80px"></i>
+    <i style="left:300px;top:590px"></i><i style="left:980px;top:600px"></i><i style="left:30px;top:420px"></i>
+  </div>
+  <div class="scan"></div>
+
+  <div class="top">
+    <div class="logo"><b>SW</b>AceSaga99</div>
+    <div class="status">PLAYER 1 READY â€” Open to internship / work</div>
+  </div>
+
+  <div class="left">
+    <div class="kicker">// GAME DEV PORTFOLIO</div>
+    <h1>STEVEN<br><span class="w">WILLIAM</span></h1>
+    <div class="role"><span>&gt;</span> Game Programmer &amp; Developer<i class="cur"></i></div>
+    <div class="chips">
+      <div class="chip">Unity <em>C#</em></div>
+      <div class="chip">Godot <em>GDScript</em></div>
+      <div class="chip">Roblox <em>Luau</em></div>
+      <div class="chip">Flutter Â· Web</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span>PLAYER_01</span><span class="on">â— ONLINE</span></div>
+    <div class="avatar"><span>SW</span></div>
+    <div class="name">Steven William</div>
+    <div class="handle">@AceSaga99</div>
+    <div class="stats">
+      <div><small>CLASS</small><b>Game Programmer</b></div>
+      <div><small>LEVEL</small><b>Semester 5</b></div>
+      <div><small>GUILD</small><b>BINUS University</b></div>
+      <div><small>GAMES BUILT</small><b>4 Â· 3 Engines</b></div>
+    </div>
+    <div class="quest"><span>Next quest</span><b>Internship</b></div>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <div class="bottom">
+    <div class="games">
+      <span>âš”ï¸ <b>Oddyseus</b></span><span>ðŸ—¡ï¸ <b>Last Knight of Camelot</b></span><span>ðŸº <b>Lone Wolf</b></span><span>ðŸ‘» <b>Last Mile</b></span>
+    </div>
+    <div class="cta">â–¶ VIEW QUEST LOG</div>
+  </div>
+</div>
+</body>
+</html>
+
