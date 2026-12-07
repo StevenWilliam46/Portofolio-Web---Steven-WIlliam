@@ -882,3 +882,42 @@ body.is-booting .hero__title-line--accent::after { animation-play-state: paused;
 
 /* keep the tilted marquee from widening the page on phones */
 main { overflow-x: clip; }
+
+/* ---------- featured web project (Little Blessings) ---------- */
+.showcase--web {
+  --gold: #f08db0; --gold-2: #ffd3e2;
+  grid-template-columns: 1fr 1fr;
+  border-color: rgba(240,141,176,.35);
+  background:
+    radial-gradient(ellipse 60% 90% at 80% 50%, rgba(240,141,176,.14), transparent 65%),
+    radial-gradient(ellipse 50% 70% at 10% 0%, rgba(245,181,68,.10), transparent 70%),
+    linear-gradient(160deg, #1a1220, #0b0d16);
+}
+.showcase--web .showcase__eyebrow { color: var(--gold) !important; }
+.showcase--web .showcase__facts li { border-color: rgba(240,141,176,.22); }
+.showcase__web { position: relative; display: block; padding: 10px 30px 40px 0; }
+.browser {
+  display: block; border-radius: 14px; overflow: hidden; background: #fbf6f1;
+  border: 1px solid rgba(240,141,176,.4);
+  box-shadow: 0 30px 60px -15px rgba(0,0,0,.85), 0 0 50px rgba(240,141,176,.12);
+  transform: perspective(1200px) rotateY(-6deg); transition: transform .5s var(--ease);
+}
+.browser__bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #2a2230; }
+.browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff6b81; }
+.browser__bar i:nth-child(2) { background: #f5b544; } .browser__bar i:nth-child(3) { background: #34d399; }
+.browser__bar span { margin-left: 10px; flex: 1; font-family: var(--f-mono); font-size: 11px; color: #b9a9bd; background: rgba(255,255,255,.06); border-radius: 6px; padding: 3px 10px; }
+.browser img { width: 100%; display: block; }
+.showcase__mobile {
+  position: absolute; right: 0; bottom: 0; width: 118px; aspect-ratio: 390/844; object-fit: cover; object-position: top;
+  border-radius: 18px; border: 5px solid #1b1520; outline: 1px solid rgba(240,141,176,.45);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,.8); transition: transform .5s var(--ease);
+}
+.showcase__web:hover .browser { transform: perspective(1200px) rotateY(0deg) translateY(-4px); }
+.showcase__web:hover .showcase__mobile { transform: translateY(-8px) rotate(3deg); }
+@media (max-width: 960px) {
+  .showcase--web { grid-template-columns: 1fr; }
+  .showcase__web { padding-right: 24px; }
+  .browser { transform: none; }
+}
+@media (max-width: 480px) { .showcase__mobile { width: 92px; border-width: 4px; border-radius: 14px; } }
+.showcase__web, .showcase__phones { text-decoration: none; }

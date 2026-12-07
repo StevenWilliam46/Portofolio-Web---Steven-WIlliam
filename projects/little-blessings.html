@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Blessings — Web Project Documentation · Steven William</title>
+  <meta name="description" content="Project documentation for Little Blessings: a full-stack baby gift website with digital angpao, a marketplace-style wishlist, wishes and an admin dashboard. HTML/CSS/JS front end with Laravel and Express REST backends on MySQL or PostgreSQL." />
+  <meta name="theme-color" content="#070A12" />
+  <meta property="og:title" content="Little Blessings — full-stack web project" />
+  <meta property="og:description" content="Digital angpao, gift wishlist and wishes for a newborn. HTML/CSS/JS + Laravel or Express + MySQL/PostgreSQL." />
+  <meta property="og:image" content="../assets/img/lb/home.webp" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23070A12'/><path d='M8 11h16v10H8z' fill='none' stroke='%2300F7FF' stroke-width='2'/><rect x='11' y='15' width='4' height='2' fill='%2300F7FF'/><rect x='12' y='14' width='2' height='4' fill='%2300F7FF'/><circle cx='20' cy='15' r='1.2' fill='%2300F7FF'/><circle cx='22' cy='17' r='1.2' fill='%2300F7FF'/></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/project.css" />
+</head>
+<body class="doc doc--lb">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__xp" aria-hidden="true"><span id="xpBar"></span></div>
+    <div class="nav__inner container">
+      <a class="nav__logo" href="../index.html" aria-label="Back to portfolio">
+        <span class="nav__logo-mark">SW</span>
+        <span class="nav__logo-text">AceSaga<b>99</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Documentation">
+        <a href="#overview" data-nav>Overview</a>
+        <a href="#screens" data-nav>Screens</a>
+        <a href="#architecture" data-nav>Architecture</a>
+        <a href="#api" data-nav>API</a>
+        <a href="#run" data-nav>Run it</a>
+        <a href="../index.html#little-blessings" class="nav__cta">← Portfolio</a>
+      </nav>
+      <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="doc-hero">
+      <div class="container doc-hero__grid">
+        <div class="doc-hero__copy">
+          <p class="crumbs"><a href="../index.html">Portfolio</a> / <a href="../index.html#side">Side Quests</a> / <span>Web Project</span></p>
+          <p class="section__kicker"><span>WEB</span> Project Documentation</p>
+          <h1 class="doc-hero__title">Little <span>Blessings</span></h1>
+          <p class="doc-hero__tag">“One link for every gift, angpao and wish.”</p>
+          <p class="doc-hero__lead">
+            A <b>full-stack website for celebrating a newborn</b>. Instead of a long chat message full of bank numbers and an address,
+            the new parents share one link where friends and family can send a <b>digital angpao</b>, pick a <b>gift from a wishlist</b>
+            and leave <b>wishes</b> — while the parents follow everything in an <b>admin dashboard</b>.
+          </p>
+          <div class="doc-hero__tags">
+            <span class="tag tag--cyan">HTML · CSS · JavaScript</span>
+            <span class="tag tag--red">PHP · Laravel 13</span>
+            <span class="tag tag--green">Node.js · Express 5</span>
+            <span class="tag tag--amber">MySQL · PostgreSQL</span>
+            <span class="tag">REST API</span>
+          </div>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/StevenWilliam46/Little-Blessing-Project-Web" target="_blank" rel="noopener">GitHub repo ↗</a>
+            <a class="btn btn--ghost" href="#screens">See the screens</a>
+          </div>
+        </div>
+        <div class="doc-hero__web" aria-hidden="true">
+          <span class="browser">
+            <span class="browser__bar"><i></i><i></i><i></i><span>localhost:8000</span></span>
+            <img src="../assets/img/lb/home.webp" alt="" />
+          </span>
+          <img class="doc-hero__mobile" src="../assets/img/lb/mobile-gifts.webp" alt="" />
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="factbar">
+          <div><dt>Type</dt><dd>Full-stack web app</dd></div>
+          <div><dt>Front end</dt><dd>Plain HTML, CSS, JS</dd></div>
+          <div><dt>Back ends</dt><dd>Laravel <i>or</i> Express</dd></div>
+          <div><dt>Databases</dt><dd>MySQL / PostgreSQL</dd></div>
+          <div><dt>API</dt><dd>11 REST endpoints</dd></div>
+          <div><dt>Role</dt><dd>Solo · full stack</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc__title">On this page</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screens">Screens</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#stack">Languages &amp; tools</a></li>
+          <li><a href="#flows">Key flows</a></li>
+          <li><a href="#data">Database</a></li>
+          <li><a href="#api">REST API</a></li>
+          <li><a href="#security">Security &amp; privacy</a></li>
+          <li><a href="#structure">Project structure</a></li>
+          <li><a href="#run">How to run</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ol>
+      </aside>
+
+      <div class="doc-body">
+
+        <!-- ============ 01 OVERVIEW ============ -->
+        <section class="doc-sec" id="overview">
+          <p class="section__kicker"><span>01</span> Overview</p>
+          <h2>What is Little Blessings?</h2>
+          <p>
+            When a baby is born, parents usually get the same questions again and again: <i>“What’s your account number?”</i>,
+            <i>“What do you still need?”</i>, <i>“Where should I send it?”</i>. Little Blessings answers all of them on one page.
+          </p>
+          <div class="cards-3">
+            <div class="mini panel"><h3>🧧 Digital angpao</h3><p>Bank and e-wallet cards with a Copy button, a 3-step guide, and a form to say “I sent one”.</p></div>
+            <div class="mini panel"><h3>🎁 Gift wishlist</h3><p>A marketplace-style catalog with progress bars, so nobody buys the same thing twice.</p></div>
+            <div class="mini panel"><h3>💌 Wishes</h3><p>Visitors leave wishes and prayers that appear as note cards on the page.</p></div>
+          </div>
+          <p>
+            The page opens like a printed <b>birth announcement</b> — the baby’s name, parents, date, time, weight, length and place of birth,
+            a short story, and the baby’s <b>age in days</b>, which updates automatically. The parents get a private <b>admin dashboard</b>
+            listing every gift, angpao confirmation and wish, so they can thank each person.
+          </p>
+          <p class="note">ⓘ All names, account numbers and addresses shown here are <b>sample data</b> from the repository.</p>
+        </section>
+
+        <!-- ============ 02 FEATURES ============ -->
+        <section class="doc-sec" id="features">
+          <p class="section__kicker"><span>02</span> Features</p>
+          <h2>What the website can do</h2>
+          <div class="cards-2">
+            <div class="panel feat">
+              <h3>👪 For guests</h3>
+              <ul class="checks">
+                <li><b>Birth announcement</b> with live “days old” counter.</li>
+                <li><b>Angpao cards</b> for banks &amp; e-wallets, each with a one-tap <b>Copy</b> button.</li>
+                <li><b>Angpao confirmation</b> form: name, account, amount, message.</li>
+                <li><b>Wishlist catalog</b> with categories, search and sorting (recommended, most needed, price).</li>
+                <li><b>Progress per item</b> (“2 of 6 gifted”); complete items are stamped <b>Gifted</b>.</li>
+                <li><b>Gift basket</b> drawer: add items, change quantities, confirm with your name.</li>
+                <li>After confirming: the <b>shipping address</b> with a Copy button and a <b>marketplace link</b> for each item.</li>
+                <li><b>Wishes &amp; prayers</b> wall.</li>
+              </ul>
+            </div>
+            <div class="panel feat">
+              <h3>🔐 For the parents</h3>
+              <ul class="checks">
+                <li><b>Admin dashboard</b> at <code>/admin.html</code>, unlocked with a secret key.</li>
+                <li><b>Totals</b>: gifts reserved (with estimated value), angpao confirmations and amount, wishlist progress, wishes.</li>
+                <li><b>Tabs</b> for Gifts, Angpao, Wishlist and Wishes, with sender, items, notes and time.</li>
+                <li><b>Easy customizing</b>: one <code>seed-data.json</code> holds the baby profile, accounts and wishlist.</li>
+              </ul>
+              <h3 class="h3" style="margin-top:22px">✨ Everywhere</h3>
+              <ul class="checks">
+                <li><b>Responsive</b> for phones, tablets and desktops.</li>
+                <li>Animations switch off for <b>“reduce motion”</b> users.</li>
+                <li><b>No double gifts</b>: if two people claim the last item at once, only one succeeds and the other’s basket updates.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 03 SCREENS ============ -->
+        <section class="doc-sec" id="screens">
+          <p class="section__kicker"><span>03</span> Screens</p>
+          <h2>A tour of the website</h2>
+          <p>Real screenshots from the running site (Express backend with sample data). Click a screen to enlarge it.</p>
+
+          <div class="tabs shot-tabs" role="tablist">
+            <button class="tab" role="tab" aria-selected="true" data-shots="desktop" type="button">🖥️ Desktop <small>5</small></button>
+            <button class="tab" role="tab" aria-selected="false" data-shots="mobile" type="button">📱 Mobile <small>2</small></button>
+            <button class="tab" role="tab" aria-selected="false" data-shots="admin" type="button">🔐 Admin <small>1</small></button>
+          </div>
+
+          <div class="shots shots--web" data-group="desktop">
+            <figure class="shot"><button class="browser" type="button" data-zoom><span class="browser__bar"><i></i><i></i><i></i><span>Home</span></span><img src="../assets/img/lb/home.webp" alt="Home page birth announcement" loading="lazy" /></button>
+              <figcaption><b>Birth announcement</b>Baby profile, birth details, days-old badge and live summary numbers.</figcaption></figure>
+            <figure class="shot"><button class="browser" type="button" data-zoom><span class="browser__bar"><i></i><i></i><i></i><span>Angpao</span></span><img src="../assets/img/lb/angpao.webp" alt="Digital angpao section" loading="lazy" /></button>
+              <figcaption><b>Digital angpao</b>3-step guide and color-coded account cards with Copy buttons.</figcaption></figure>
+            <figure class="shot"><button class="browser" type="button" data-zoom><span class="browser__bar"><i></i><i></i><i></i><span>Gifts</span></span><img src="../assets/img/lb/wishlist.webp" alt="Gift wishlist catalog" loading="lazy" /></button>
+              <figcaption><b>Gift wishlist</b>Search, sort, category chips and per-item “gifted” progress.</figcaption></figure>
+            <figure class="shot"><button class="browser" type="button" data-zoom><span class="browser__bar"><i></i><i></i><i></i><span>Basket</span></span><img src="../assets/img/lb/basket.webp" alt="Gift basket drawer" loading="lazy" /></button>
+              <figcaption><b>Gift basket</b>Side drawer with quantities, details form and estimated total.</figcaption></figure>
+            <figure class="shot"><button class="browser" type="button" data-zoom><span class="browser__bar"><i></i><i></i><i></i><span>Wishes</span></span><img src="../assets/img/lb/wishes.webp" alt="Wishes and prayers wall" loading="lazy" /></button>
+              <figcaption><b>Wishes &amp; prayers</b>Form on the left, note cards from visitors on the right.</figcaption></figure>
+          </div>
+
+          <div class="shots" data-group="mobile" hidden>
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/lb/mobile-home.webp" alt="Home page on a phone" loading="lazy" /></button>
+              <figcaption><b>Home on a phone</b>The announcement stacks into one column.</figcaption></figure>
+            <figure class="shot"><button class="phone" type="button" data-zoom><img src="../assets/img/lb/mobile-gifts.webp" alt="Wishlist on a phone" loading="lazy" /></button>
+              <figcaption><b>Wishlist on a phone</b>Full-width search, sort and scrollable category chips.</figcaption></figure>
+          </div>
+
+          <div class="shots shots--web" data-group="admin" hidden>
+            <figure class="shot"><button class="browser" type="button" data-zoom><span class="browser__bar"><i></i><i></i><i></i><span>/admin.html</span></span><img src="../assets/img/lb/admin.webp" alt="Admin dashboard" loading="lazy" /></button>
+              <figcaption><b>Admin dashboard</b>Totals for gifts, angpao, wishlist and wishes, plus a table per tab.</figcaption></figure>
+          </div>
+        </section>
+
+        <!-- ============ 04 ARCHITECTURE ============ -->
+        <section class="doc-sec" id="architecture">
+          <p class="section__kicker"><span>04</span> Architecture</p>
+          <h2>One front end, two interchangeable back ends</h2>
+          <p>
+            The most unusual part of this project: the same website runs on <b>either a Laravel backend or an Express backend</b>.
+            Both expose the <b>exact same REST endpoints and JSON responses</b>, so the front end doesn’t know — or care — which one it talks to.
+            They can even share the same database.
+          </p>
+
+          <div class="arch arch--3">
+            <div class="arch__col">
+              <p class="arch__label">🌐 Browser</p>
+              <div class="arch__box arch__box--ui"><b>index.html</b><span>announcement · angpao · wishlist · wishes</span></div>
+              <div class="arch__arrow">⇣</div>
+              <div class="arch__box arch__box--ui"><b>admin.html</b><span>dashboard behind a key</span></div>
+              <div class="arch__arrow">⇣</div>
+              <div class="arch__box arch__box--net"><b>app.js / admin.js</b><span>fetch() → JSON · basket state · filters</span></div>
+            </div>
+            <div class="arch__wire"><span>REST / JSON</span><i></i><small>/api/…</small></div>
+            <div class="arch__col">
+              <p class="arch__label">⚙️ Back end — pick one</p>
+              <div class="arch__box arch__box--state"><b>Laravel 13 (PHP) · :8000</b><span>routes/api.php · Controllers · Eloquent models · migrations &amp; seeders</span></div>
+              <div class="arch__or">or</div>
+              <div class="arch__box arch__box--state"><b>Express 5 (Node.js) · :3000</b><span>src/routes · DB adapters for mysql2 / pg / JSON file</span></div>
+              <div class="arch__arrow">⇣</div>
+              <div class="arch__box arch__box--db"><b>MySQL / MariaDB or PostgreSQL</b><span>same schema · seeded from seed-data.json</span></div>
+            </div>
+          </div>
+
+          <div class="cards-3">
+            <div class="mini panel"><h3>Shared contract</h3><p>Success is always <code>{ "data": … }</code>, errors are <code>{ "error": "…" }</code> with the same status codes in both backends.</p></div>
+            <div class="mini panel"><h3>One source of data</h3><p><code>database/seed-data.json</code> feeds both backends, so the baby profile, accounts and wishlist live in one file.</p></div>
+            <div class="mini panel"><h3>Zero-setup mode</h3><p>Without a <code>.env</code>, the Express backend saves to a JSON file — handy for demos with no database installed.</p></div>
+          </div>
+        </section>
+
+        <!-- ============ 05 STACK ============ -->
+        <section class="doc-sec" id="stack">
+          <p class="section__kicker"><span>05</span> Languages &amp; tools</p>
+          <h2>What it’s built with</h2>
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead><tr><th>Language</th><th>Where</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td>HTML5</td><td><code>frontend/index.html</code>, <code>admin.html</code></td><td>Structure of the site and the dashboard</td></tr>
+                <tr><td>CSS3</td><td><code>frontend/css/style.css</code></td><td>Colors, Grid &amp; Flexbox layout, responsive design, animations</td></tr>
+                <tr><td>JavaScript</td><td><code>frontend/js/</code></td><td>Loads API data, filters, basket, forms, copy buttons — no framework</td></tr>
+                <tr><td>JavaScript (Node)</td><td><code>backend-express/</code></td><td>Backend #1: Express REST API</td></tr>
+                <tr><td>PHP</td><td><code>backend-laravel/</code></td><td>Backend #2: Laravel REST API</td></tr>
+                <tr><td>SQL</td><td><code>database/*.sql</code></td><td>Schemas for MySQL and PostgreSQL, queries in both backends</td></tr>
+                <tr><td>JSON</td><td><code>seed-data.json</code>, API</td><td>Starter data and the API format</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead><tr><th>Part</th><th>Technology</th></tr></thead>
+              <tbody>
+                <tr><td>Laravel backend</td><td><b>Laravel 13</b> — routing, controllers, Eloquent ORM, migrations, seeders, validation</td></tr>
+                <tr><td>Express backend</td><td><b>Express 5</b>, <code>mysql2</code>, <code>pg</code>, <code>dotenv</code>, <code>cors</code></td></tr>
+                <tr><td>Databases</td><td><b>MySQL / MariaDB</b> and <b>PostgreSQL</b></td></tr>
+                <tr><td>Fonts</td><td><i>Fraunces</i> (headings) + <i>Plus Jakarta Sans</i> (text)</td></tr>
+                <tr><td>Tools</td><td>Git &amp; GitHub · VS Code · Composer · npm · <b>Postman</b> · XAMPP</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ 06 FLOWS ============ -->
+        <section class="doc-sec" id="flows">
+          <p class="section__kicker"><span>06</span> Key flows</p>
+          <h2>What happens behind the buttons</h2>
+
+          <h3 class="h3">🎁 Confirming gifts — without double gifts</h3>
+          <ol class="steps">
+            <li><b>Basket → API.</b> The browser sends <code>POST /api/gifts</code> with <code>{ name, phone?, message?, items: [{ product_id, qty }] }</code>.</li>
+            <li><b>Merge duplicates.</b> The same product listed twice is combined into one quantity.</li>
+            <li><b>Open a database transaction</b> and create the gift record.</li>
+            <li><b>Lock each product row</b> (<code>lockForUpdate()</code> in Laravel, <code>SELECT … FOR UPDATE</code> in Express) so two people can’t claim the same last item at the same moment.</li>
+            <li><b>Check what’s left.</b> If someone asks for more than remains, the whole transaction is rolled back with <code>409</code> — e.g. <i>“has already been gifted by someone else 🙏”</i>.</li>
+            <li><b>Save &amp; reply.</b> Gift items are stored, the claimed count goes up, and the response includes the <b>shipping address</b> and marketplace links.</li>
+          </ol>
+          <p>On a <code>409</code>, the front end tells the guest the item was just gifted and refreshes their basket automatically.</p>
+
+          <h3 class="h3">🧧 Angpao</h3>
+          <div class="flow">
+            <span class="pill pill--blue">Pick an account</span><i>→</i>
+            <span class="pill pill--amber">Copy &amp; transfer</span><i>→</i>
+            <span class="pill pill--green">POST /api/angpao</span><i>→</i>
+            <span class="pill pill--red">Shown in dashboard</span>
+          </div>
+          <p>The site never handles money — guests transfer with their own bank app and then confirm, so the parents know whom to thank.</p>
+
+          <h3 class="h3">🏠 Keeping the address private</h3>
+          <p><code>GET /api/profile</code> returns the baby profile <b>without the address</b>. The address is only sent back after someone confirms a gift.</p>
+        </section>
+
+        <!-- ============ 07 DATA ============ -->
+        <section class="doc-sec" id="data">
+          <p class="section__kicker"><span>07</span> Database</p>
+          <h2>Tables</h2>
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead><tr><th>Table</th><th>Contents</th></tr></thead>
+              <tbody>
+                <tr><td><code>profile</code></td><td>Baby’s name, birth details, parents, story and the shipping address</td></tr>
+                <tr><td><code>bank_accounts</code></td><td>Bank and e-wallet accounts for the angpao</td></tr>
+                <tr><td><code>products</code></td><td>Wishlist items: name, category, price, how many are needed and how many are claimed</td></tr>
+                <tr><td><code>gifts</code></td><td>Who reserved gifts, with phone and message</td></tr>
+                <tr><td><code>gift_items</code></td><td>Which products and quantities each gift contains, with the price at that time</td></tr>
+                <tr><td><code>angpao_confirmations</code></td><td>Angpao transfer confirmations</td></tr>
+                <tr><td><code>wishes</code></td><td>Wishes and prayers</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The schema ships as <code>database/mysql.sql</code> and <code>database/postgresql.sql</code>, and as a Laravel migration.</p>
+        </section>
+
+        <!-- ============ 08 API ============ -->
+        <section class="doc-sec" id="api">
+          <p class="section__kicker"><span>08</span> REST API</p>
+          <h2>Endpoints</h2>
+          <p>Base URL <code>http://localhost:8000/api</code> (Laravel) or <code>http://localhost:3000/api</code> (Express) — identical in both.</p>
+          <div class="table-wrap">
+            <table class="dtable dtable--api">
+              <thead><tr><th>Method</th><th>Path</th><th>Access</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/profile</code></td><td>public</td><td>Baby profile (without the address)</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/bank-accounts</code></td><td>public</td><td>Bank and e-wallet accounts</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/stats</code></td><td>public</td><td>Summary numbers</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/categories</code></td><td>public</td><td>Wishlist categories with item counts</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/products?category=&amp;q=&amp;sort=</code></td><td>public</td><td>Wishlist with filter, search and sort</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/products/{id}</code></td><td>public</td><td>One item</td></tr>
+                <tr><td><span class="m m--post">POST</span></td><td><code>/gifts</code></td><td>public</td><td>Confirm gifts → returns the shipping address</td></tr>
+                <tr><td><span class="m m--post">POST</span></td><td><code>/angpao</code></td><td>public</td><td>Confirm an angpao transfer</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/wishes</code></td><td>public</td><td>Latest wishes</td></tr>
+                <tr><td><span class="m m--post">POST</span></td><td><code>/wishes</code></td><td>public</td><td>Send a wish</td></tr>
+                <tr><td><span class="m m--get">GET</span></td><td><code>/admin/summary</code></td><td>admin key</td><td>Everything for the dashboard (<code>x-admin-key</code> header)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="dtable">
+              <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>200 / 201</td><td><code>{ "data": … }</code></td></tr>
+                <tr><td>400</td><td>Invalid input, e.g. <code>{ "error": "Name is required" }</code></td></tr>
+                <tr><td>401</td><td>Wrong admin key</td></tr>
+                <tr><td>404</td><td>Item or endpoint not found</td></tr>
+                <tr><td>409</td><td>The item was already gifted by someone else</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <details class="code">
+            <summary>Example: confirm two gifts</summary>
+<pre><code>POST /api/gifts
+{ "name": "Tante Rina", "message": "Welcome to the world!",
+  "items": [ { "product_id": 1, "qty": 2 }, { "product_id": 4, "qty": 1 } ] }
+
+<span class="c">→ 201</span>
+{ "message": "Thank you! Your gift has been reserved.",
+  "data": { "id": 1, "items": [ … ], "total": 315000,
+            "shipping": { <span class="c">/* address shown only now */</span> } } }
+
+<span class="c">// last item already taken → 409</span>
+{ "error": "\"Newborn Diapers\" has already been gifted by someone else 🙏" }</code></pre>
+          </details>
+          <p>All 11 requests are ready to try in the Postman collection <code>postman/Little-Blessings.postman_collection.json</code>.</p>
+        </section>
+
+        <!-- ============ 09 SECURITY ============ -->
+        <section class="doc-sec" id="security">
+          <p class="section__kicker"><span>09</span> Security &amp; privacy</p>
+          <h2>Protecting the family</h2>
+          <div class="cards-2">
+            <div class="mini panel"><h3>🔑 Admin key</h3><p>The dashboard API requires the <code>x-admin-key</code> header that matches <code>ADMIN_KEY</code> in <code>.env</code>; wrong keys get <code>401</code>.</p></div>
+            <div class="mini panel"><h3>🏠 Address on demand</h3><p>The public profile never includes the shipping address — it’s returned only after a gift is confirmed.</p></div>
+            <div class="mini panel"><h3>🔒 Transactions &amp; row locks</h3><p>Gift claims run inside a database transaction with locked rows, so stock can’t go negative under simultaneous requests.</p></div>
+            <div class="mini panel"><h3>✅ Validation</h3><p>Both backends validate names, amounts and quantities and answer with clear <code>400</code> messages.</p></div>
+          </div>
+          <p class="note">ⓘ Before going live: change <code>ADMIN_KEY</code>, set <code>APP_DEBUG=false</code> for Laravel, and share the link only with family and friends.</p>
+        </section>
+
+        <!-- ============ 10 STRUCTURE ============ -->
+        <section class="doc-sec" id="structure">
+          <p class="section__kicker"><span>10</span> Project structure</p>
+          <h2>Where things live</h2>
+<pre class="tree"><b>Little-Blessing-Project-Web/</b>
+├─ frontend/            <span class="c">shared by both backends</span>
+│  ├─ index.html · admin.html
+│  ├─ css/style.css
+│  └─ js/app.js · js/admin.js
+├─ backend-laravel/     <span class="c">PHP · Laravel 13</span>
+│  ├─ routes/api.php
+│  ├─ app/Http/Controllers/  <span class="c">Profile, Product, Gift, Angpao, Wish, Admin</span>
+│  ├─ app/Models/
+│  └─ database/migrations · seeders
+├─ backend-express/     <span class="c">Node.js · Express 5</span>
+│  ├─ server.js
+│  ├─ src/routes/  <span class="c">api.js · admin.js</span>
+│  └─ src/db/      <span class="c">sql.js · json.js · adapters (mysql2 / pg)</span>
+├─ database/
+│  ├─ mysql.sql · postgresql.sql
+│  └─ seed-data.json  <span class="c">profile, accounts, wishlist</span>
+├─ postman/            <span class="c">API collection</span>
+└─ docs/screenshots/</pre>
+        </section>
+
+        <!-- ============ 11 RUN ============ -->
+        <section class="doc-sec" id="run">
+          <p class="section__kicker"><span>11</span> How to run</p>
+          <h2>Run it locally</h2>
+          <div class="cards-2">
+            <div>
+              <h3 class="h3">Option A · Laravel (PHP 8.3+)</h3>
+<pre class="cmd"><code>cd backend-laravel
+composer install
+cp .env.example .env
+php artisan key:generate
+<span class="c"># set DB_* in .env, create database "kado_bayi"</span>
+php artisan migrate --seed
+php artisan serve   <span class="c"># http://localhost:8000</span></code></pre>
+            </div>
+            <div>
+              <h3 class="h3">Option B · Express (Node 18+)</h3>
+<pre class="cmd"><code>cd backend-express
+npm install
+cp .env.example .env   <span class="c"># DB_DRIVER=mysql | postgres</span>
+npm run db:init        <span class="c"># tables + starter data</span>
+npm start              <span class="c"># http://localhost:3000</span>
+
+<span class="c"># no database? skip .env → saves to data/db.json</span></code></pre>
+            </div>
+          </div>
+          <p>Open <code>/admin.html</code> and enter the <code>ADMIN_KEY</code> from <code>.env</code> to see the dashboard.
+            To make it your own, edit <code>database/seed-data.json</code> (name, story, accounts, wishlist) and reseed.</p>
+        </section>
+
+        <!-- ============ 12 LEARNED ============ -->
+        <section class="doc-sec" id="learned">
+          <p class="section__kicker"><span>12</span> Takeaways</p>
+          <h2>What I learned</h2>
+          <ul class="checks">
+            <li><b>Designing an API contract</b> that two different backends can follow exactly.</li>
+            <li><b>Laravel and Express side by side</b> — the same features with Eloquent in PHP and raw SQL in Node.js.</li>
+            <li><b>Supporting two databases</b> with one schema for MySQL and PostgreSQL.</li>
+            <li><b>Handling race conditions</b> with transactions and row locks instead of trusting the browser.</li>
+            <li><b>Building a polished UI without a framework</b> — plain HTML, CSS and JavaScript, responsive and motion-aware.</li>
+          </ul>
+          <div class="doc-cta panel">
+            <div>
+              <h3>Want to see the code?</h3>
+              <p>The front end, both backends, the SQL schemas and the Postman collection are on GitHub.</p>
+            </div>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="https://github.com/StevenWilliam46/Little-Blessing-Project-Web" target="_blank" rel="noopener">Open repo ↗</a>
+              <a class="btn btn--ghost" href="../index.html#contact">Contact me</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__continue" href="../index.html">◂ BACK TO PORTFOLIO</a>
+      <p class="footer__meta">© <span id="year"></span> Steven William · AceSaga99</p>
+    </div>
+  </footer>
+
+  <dialog class="zoom" id="zoom" aria-label="Screenshot">
+    <button class="modal__close" type="button" data-close aria-label="Close">✕</button>
+    <img id="zoomImg" alt="" />
+  </dialog>
+
+  <script src="../js/project.js"></script>
+</body>
+</html>

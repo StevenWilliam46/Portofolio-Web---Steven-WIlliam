@@ -226,6 +226,26 @@
       }),
     },
     {
+      id: "lb",
+      test: (t) => (/little ?blessing|angpao|wishlist|baby|bayi|kado|web ?(project|app)|project web|proyek web|website (project|steven)|laravel project/i.test(t) ? "lb" : null),
+      weight: 4,
+      reply: () => ({
+        html: L(
+          `<p>🌐 <b>Little Blessings</b> — Steven's full-stack web project for celebrating a newborn.</p>
+           <p>Guests send a <b>digital angpao</b>, pick gifts from a <b>marketplace-style wishlist</b> and leave <b>wishes</b>; the parents follow everything in an <b>admin dashboard</b>.</p>
+           <ul><li><b>Front end:</b> plain HTML, CSS &amp; JavaScript</li><li><b>Back end:</b> two interchangeable REST APIs — <b>Laravel (PHP)</b> or <b>Express (Node.js)</b></li><li><b>Database:</b> MySQL or PostgreSQL</li><li><b>Highlight:</b> transactions + row locks so the last item can't be gifted twice</li></ul>`,
+          `<p>🌐 <b>Little Blessings</b> — project web full-stack buatan Steven untuk merayakan kelahiran bayi.</p>
+           <p>Tamu bisa kirim <b>angpao digital</b>, memilih kado dari <b>wishlist ala marketplace</b>, dan menulis <b>ucapan</b>; orang tua memantau semuanya di <b>dashboard admin</b>.</p>
+           <ul><li><b>Front end:</b> HTML, CSS &amp; JavaScript murni</li><li><b>Back end:</b> dua REST API yang bisa dipilih — <b>Laravel (PHP)</b> atau <b>Express (Node.js)</b></li><li><b>Database:</b> MySQL atau PostgreSQL</li><li><b>Keunggulan:</b> transaksi + row lock supaya kado terakhir tidak bisa dibeli dua orang</li></ul>`
+        ),
+        actions: [
+          ext(L("📖 Full documentation", "📖 Dokumentasi lengkap"), "projects/little-blessings.html"),
+          run(L("See it on this page", "Lihat di halaman ini"), go("#little-blessings")),
+          ext("GitHub ↗", "https://github.com/StevenWilliam46/Little-Blessing-Project-Web"),
+        ],
+      }),
+    },
+    {
       id: "mobileweb",
       keys: /mobile|flutter|android|web|website|laravel|php|express|node|full ?stack|backend|front ?end|database|mysql|postgre|rest|api/i,
       reply: () => ({
@@ -239,6 +259,7 @@
         ),
         actions: [
           ext(L("📱 Honkai Star Retail docs", "📱 Dokumentasi Honkai Star Retail"), "projects/honkai-star-retail.html"),
+          ext(L("🌐 Little Blessings docs", "🌐 Dokumentasi Little Blessings"), "projects/little-blessings.html"),
           run(L("See Side Quests", "Lihat Side Quests"), go("#side")),
         ],
       }),
