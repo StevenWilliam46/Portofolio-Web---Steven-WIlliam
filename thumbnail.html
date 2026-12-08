@@ -62,6 +62,7 @@
     background:conic-gradient(var(--cyan) 0 78%, rgba(0,247,255,.12) 78% 100%);box-shadow:0 0 30px rgba(0,247,255,.35)}
   .avatar::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#0a1622}
   .avatar span{position:relative;z-index:1;font-family:"Silkscreen";font-size:30px;color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+  .avatar img{position:relative;z-index:1;width:100px;height:100px;border-radius:50%;object-fit:cover;border:2px solid #0a1622}
   .name{text-align:center;margin-top:14px;font-family:"Chakra Petch";font-weight:700;font-size:26px}
   .handle{text-align:center;font-family:"JetBrains Mono";font-size:14px;color:var(--cyan-2);margin-top:2px}
   .stats{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -112,7 +113,7 @@
 
   <div class="card">
     <div class="card-head"><span>PLAYER_01</span><span class="on">● ONLINE</span></div>
-    <div class="avatar"><span>SW</span></div>
+    <div class="avatar"><img src="assets/img/steven.jpg" alt="Steven William"></div>
     <div class="name">Steven William</div>
     <div class="handle">@AceSaga99</div>
     <div class="stats">
