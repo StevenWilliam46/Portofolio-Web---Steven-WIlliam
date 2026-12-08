@@ -222,6 +222,7 @@
           ext(L("📖 Full documentation", "📖 Dokumentasi lengkap"), "projects/honkai-star-retail.html"),
           run(L("See it on this page", "Lihat di halaman ini"), go("#hsr")),
           ext("GitHub ↗", "https://github.com/StevenWilliam46/Honkai-Star-Retail-Front-End"),
+          ext(L("📅 Gantt chart ↗", "📅 Gantt chart ↗"), "https://docs.google.com/spreadsheets/d/10ytgIGlo-Fc9NKKyZazzGCdeAbrK_QrrHU8yj6_68ec/edit?usp=sharing"),
         ],
       }),
     },
