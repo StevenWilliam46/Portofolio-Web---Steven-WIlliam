@@ -216,7 +216,7 @@
           `<p>Steven has <b>${GAMES.length} featured games</b> across 3 engines:</p>`,
           `<p>Steven punya <b>${GAMES.length} game unggulan</b> di 3 engine:</p>`
         ) + `<ul>${GAMES.map(gameLine).join("")}</ul><p class="g-dim">${L("Tap one for details.", "Pilih salah satu untuk detail.")}</p>`,
-        actions: [...GAMES.map((g) => run(`${g.icon} ${g.title}`, () => P().openGame?.(g.id))), run(L("Open Quest Log", "Buka Quest Log"), go("#quests"))],
+        actions: [...GAMES.map((g) => run(`${g.icon} ${g.title}`, () => P().openGame?.(g.id))), run(L("Open Quest Log", "Buka Quest Log"), go("#quests")), ext(L("🎮 Game Projects page", "🎮 Halaman Game Projects"), "games.html")],
       }),
     },
     {
@@ -276,6 +276,7 @@
         actions: [
           ext(L("📱 Honkai Star Retail docs", "📱 Dokumentasi Honkai Star Retail"), "projects/honkai-star-retail.html"),
           ext(L("🌐 Little Blessings docs", "🌐 Dokumentasi Little Blessings"), "projects/little-blessings.html"),
+          ext(L("🧩 Web & Mobile Projects page", "🧩 Halaman Web & Mobile Projects"), "apps.html"),
           run(L("See Side Quests", "Lihat Side Quests"), go("#side")),
         ],
       }),

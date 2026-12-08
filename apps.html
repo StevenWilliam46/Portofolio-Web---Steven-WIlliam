@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web &amp; Mobile Projects — Steven William · AceSaga99</title>
+  <meta name="description" content="Full-stack web and mobile projects by Steven William: Honkai Star Retail (Flutter + Express) and Little Blessings (HTML/CSS/JS + Laravel or Express, MySQL / PostgreSQL)." />
+  <meta name="theme-color" content="#070A12" />
+  <meta property="og:title" content="Web &amp; Mobile Projects — Steven William" />
+  <meta property="og:description" content="Full-stack apps: a Flutter shop app and a Laravel / Express website, with documentation, code and Gantt charts." />
+  <meta property="og:image" content="https://stevenwilliam46.github.io/Portofolio-Web---Steven-WIlliam/assets/img/og-thumbnail.png?v=3" />
+  <meta property="og:url" content="https://stevenwilliam46.github.io/Portofolio-Web---Steven-WIlliam/apps.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23070A12'/><path d='M8 11h16v10H8z' fill='none' stroke='%2300F7FF' stroke-width='2'/><rect x='11' y='15' width='4' height='2' fill='%2300F7FF'/><rect x='12' y='14' width='2' height='4' fill='%2300F7FF'/><circle cx='20' cy='15' r='1.2' fill='%2300F7FF'/><circle cx='22' cy='17' r='1.2' fill='%2300F7FF'/></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-apps">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <div class="nav__xp" aria-hidden="true"><span id="xpBar"></span></div>
+    <div class="nav__inner container">
+      <a class="nav__logo" href="index.html" aria-label="Back to home">
+        <span class="nav__logo-mark">SW</span>
+        <span class="nav__logo-text">AceSaga<b>99</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#profile">Profile</a>
+        <a href="games.html">Games</a>
+        <a href="apps.html" aria-current="page">Web &amp; Mobile</a>
+        <a href="index.html#contact" class="nav__cta">Insert Coin</a>
+      </nav>
+      <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="crumbs"><a href="index.html">Home</a> / <span>Web &amp; Mobile Projects</span></p>
+        <p class="section__kicker"><span>🧩</span> Side Quests</p>
+        <h1 class="page-hero__title">Web &amp; Mobile <span>Projects</span></h1>
+        <p class="page-hero__lead">
+          Outside of game development, I build <b>mobile apps</b> and <b>web applications</b> end to end, from the
+          user interface down to the database. Part of this was trained through the <b>Mobile Hybrid Solution</b> course at BINUS University.
+          Each project has full documentation, the source code and a Gantt chart of how it was planned.
+        </p>
+        <ul class="page-stats">
+          <li><b>2</b><span>Full-stack apps</span></li>
+          <li><b>28</b><span>API endpoints</span></li>
+          <li><b>3</b><span>Back ends</span></li>
+          <li><b>2</b><span>Databases</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="appsTitle">
+      <h2 class="sr-only" id="appsTitle">Projects</h2>
+      <div class="page-toolbar">
+        <div class="filters" id="appFilters" role="group" aria-label="Filter by platform">
+          <button class="chip is-active" data-filter="all" type="button" aria-pressed="true">All<small>2</small></button>
+          <button class="chip" data-filter="mobile" type="button" aria-pressed="false">📱 Mobile<small>1</small></button>
+          <button class="chip" data-filter="web" type="button" aria-pressed="false">🌐 Web<small>1</small></button>
+        </div>
+      </div>
+
+        <!-- Featured mobile project -->
+        <article class="showcase reveal" id="hsr" data-kind="mobile">
+          <div class="showcase__copy">
+            <p class="showcase__eyebrow"><span>📱 Featured mobile project</span><span class="tag tag--amber">Flutter + Express</span></p>
+            <h2 class="showcase__title">Honkai <span>Star Retail</span></h2>
+            <p class="showcase__tag">“The supply shop for every Trailblazer.”</p>
+            <p>
+              A full-stack shop app themed on <i>Honkai: Star Rail</i>, built solo for the <b>Mobile Hybrid Solution</b> lab.
+              Users browse items, fill a cart, check out and track orders; admins get a sales dashboard, product CRUD and order processing —
+              all powered by a <b>Node.js / Express REST API</b> with <b>JWT</b> login.
+            </p>
+            <ul class="showcase__facts">
+              <li><b>2</b><span>roles</span></li>
+              <li><b>17</b><span>API endpoints</span></li>
+              <li><b>6</b><span>item types</span></li>
+              <li><b>8</b><span>API tests</span></li>
+            </ul>
+            <div class="game__tags">
+              <code>Flutter</code><code>Dart</code><code>Provider</code><code>Node.js</code><code>Express</code><code>JWT</code><code>REST API</code>
+            </div>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="projects/honkai-star-retail.html">📖 Read the documentation</a>
+              <a class="btn btn--ghost" href="https://github.com/StevenWilliam46/Honkai-Star-Retail-Front-End" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="btn btn--ghost" href="https://docs.google.com/spreadsheets/d/10ytgIGlo-Fc9NKKyZazzGCdeAbrK_QrrHU8yj6_68ec/edit?usp=sharing" target="_blank" rel="noopener">📅 Gantt chart ↗</a>
+            </div>
+          </div>
+          <a class="showcase__phones" href="projects/honkai-star-retail.html#screens" aria-label="See Honkai Star Retail screenshots">
+            <img class="sp sp--l" src="assets/img/hsr/product.webp" alt="" loading="lazy" />
+            <img class="sp sp--c" src="assets/img/hsr/catalog.webp" alt="Honkai Star Retail shop screen" loading="lazy" />
+            <img class="sp sp--r" src="assets/img/hsr/admin-dashboard.webp" alt="" loading="lazy" />
+          </a>
+        </article>
+
+        <!-- Featured web project -->
+        <article class="showcase showcase--web reveal" id="little-blessings" data-kind="web">
+          <div class="showcase__copy">
+            <p class="showcase__eyebrow"><span>🌐 Featured web project</span><span class="tag tag--red">Laravel + Express</span></p>
+            <h2 class="showcase__title">Little <span>Blessings</span></h2>
+            <p class="showcase__tag">“One link for every gift, angpao and wish.”</p>
+            <p>
+              A full-stack website for celebrating a newborn. Family and friends send a <b>digital angpao</b>, pick gifts from a
+              <b>marketplace-style wishlist</b> and leave wishes; the parents see everything in an <b>admin dashboard</b>.
+              Plain HTML/CSS/JS on the front, with <b>two interchangeable REST backends</b> — <b>Laravel (PHP)</b> and <b>Express (Node.js)</b> —
+              on <b>MySQL</b> or <b>PostgreSQL</b>.
+            </p>
+            <ul class="showcase__facts">
+              <li><b>2</b><span>backends</span></li>
+              <li><b>2</b><span>databases</span></li>
+              <li><b>11</b><span>API endpoints</span></li>
+              <li><b>7</b><span>DB tables</span></li>
+            </ul>
+            <div class="game__tags">
+              <code>HTML</code><code>CSS</code><code>JavaScript</code><code>PHP</code><code>Laravel</code><code>Node.js</code><code>Express</code><code>MySQL</code><code>PostgreSQL</code>
+            </div>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="projects/little-blessings.html">📖 Read the documentation</a>
+              <a class="btn btn--ghost" href="https://github.com/StevenWilliam46/Little-Blessing-Project-Web" target="_blank" rel="noopener">GitHub repo ↗</a>
+              <a class="btn btn--ghost" href="https://docs.google.com/spreadsheets/d/1_VJuOeT_Wf2EFJTi46nkjasS69ChC4q9i5nRfVa3bMQ/edit?usp=sharing" target="_blank" rel="noopener">📅 Gantt chart ↗</a>
+            </div>
+          </div>
+          <a class="showcase__web" href="projects/little-blessings.html#screens" aria-label="See Little Blessings screenshots">
+            <span class="browser">
+              <span class="browser__bar"><i></i><i></i><i></i><span>littleblessings · home</span></span>
+              <img src="assets/img/lb/home.webp" alt="Little Blessings home page" loading="lazy" />
+            </span>
+            <img class="showcase__mobile" src="assets/img/lb/mobile-home.webp" alt="" loading="lazy" />
+          </a>
+        </article>
+
+      <!-- ===================== SKILLS ===================== -->
+      <section class="page-section" id="skills">
+        <header class="section__head reveal">
+          <p class="section__kicker"><span>🛠️</span> Stack</p>
+          <h2 class="section__title">How I build them</h2>
+        </header>
+        <div class="side-grid">
+          <article class="side panel reveal" data-kind="mobile">
+            <div class="side__icon" aria-hidden="true">📱</div>
+            <h3>Mobile App Development</h3>
+            <p class="side__meta"><span class="tag tag--cyan">Mobile Hybrid Solution</span><span class="tag tag--green">BINUS University</span></p>
+            <ul class="stack">
+              <li><span>Front End</span>Cross-platform UI with <b>Flutter</b></li>
+              <li><span>Back End</span><b>JavaScript</b> services exchanging <b>JSON</b></li>
+              <li><span>Database</span><b>MySQL</b> / <b>PostgreSQL</b></li>
+              <li><span>Tooling</span>Build, emulate &amp; test in <b>Android Studio</b></li>
+            </ul>
+          </article>
+
+          <article class="side panel reveal" data-kind="web">
+            <div class="side__icon" aria-hidden="true">🌐</div>
+            <h3>Web Development</h3>
+            <p class="side__meta"><span class="tag tag--cyan">Full Stack</span><span class="tag tag--green">REST API</span></p>
+            <ul class="stack">
+              <li><span>Front End</span><b>HTML</b>, <b>CSS</b>, <b>JavaScript</b></li>
+              <li><span>Back End</span><b>PHP (Laravel)</b> / <b>Node.js (Express)</b>, <b>REST API</b></li>
+              <li><span>Database</span><b>MySQL</b> / <b>PostgreSQL</b></li>
+              <li><span>Tools</span><b>Git</b>, <b>GitHub</b>, <b>VS Code</b>, <b>Postman</b>, <b>Figma</b></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <div class="page-next panel reveal">
+        <div>
+          <h3>🎮 Main quest: games</h3>
+          <p>Game programming is where I spend most of my time: Unity, Godot and Roblox.</p>
+        </div>
+        <a class="btn btn--primary" href="games.html">Game Projects ▶</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__continue" href="index.html">◂ BACK TO HOME</a>
+      <p class="footer__meta">© <span id="year"></span> Steven William · AceSaga99</p>
+    </div>
+  </footer>
+
+  <script src="js/pages.js"></script>
+</body>
+</html>
