@@ -144,6 +144,20 @@
       }),
     },
     {
+      id: "cv",
+      keys: /\bcv\b|resume|résumé|curriculum|riwayat hidup/i,
+      reply: () => ({
+        html: L(
+          `<p>Here's Steven's <b>CV</b> 📄 — a one-page summary of his skills, game projects, mobile &amp; web projects, education and certifications.</p>`,
+          `<p>Ini <b>CV</b> Steven 📄 — ringkasan satu halaman tentang skill, proyek game, proyek mobile &amp; web, pendidikan dan sertifikasinya.</p>`
+        ),
+        actions: [
+          ext(L("📄 View CV ↗", "📄 Lihat CV ↗"), PROFILE.cv),
+          ext("✉ Email ↗", `mailto:${PROFILE.email}`),
+        ],
+      }),
+    },
+    {
       id: "hire",
       keys: /hire|intern|internship|job|work with|available|availability|open to|recruit|vacanc|position|role|magang|kerja|lowongan|rekrut|posisi|kerjasama|kolaborasi|collab/i,
       reply: () => ({
@@ -451,7 +465,7 @@
         if (a.href) {
           const el = document.createElement("a");
           el.href = a.href; el.textContent = a.label;
-          if (/^https?:/.test(a.href)) { el.target = "_blank"; el.rel = "noopener"; }
+          if (/^https?:|\.pdf$/i.test(a.href)) { el.target = "_blank"; el.rel = "noopener"; }
           bar.appendChild(el);
         } else {
           const el = document.createElement("button");
