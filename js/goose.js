@@ -257,6 +257,7 @@
           ext(L("📖 Full documentation", "📖 Dokumentasi lengkap"), "projects/little-blessings.html"),
           run(L("See it on this page", "Lihat di halaman ini"), go("#little-blessings")),
           ext("GitHub ↗", "https://github.com/StevenWilliam46/Little-Blessing-Project-Web"),
+          ext(L("📅 Gantt chart ↗", "📅 Gantt chart ↗"), "https://docs.google.com/spreadsheets/d/1_VJuOeT_Wf2EFJTi46nkjasS69ChC4q9i5nRfVa3bMQ/edit?usp=sharing"),
         ],
       }),
     },
