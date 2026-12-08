@@ -337,6 +337,10 @@ body.is-booting .hero__title-line--accent::after { animation-play-state: paused;
   filter: drop-shadow(0 0 6px var(--cyan)); animation: ring 2s 1s var(--ease) forwards;
 }
 @keyframes ring { to { stroke-dashoffset: 70; } }
+.pcard__photo {
+  position: relative; width: 108px; height: 108px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--line-strong); box-shadow: 0 0 24px rgba(0,247,255,.25);
+}
 .pcard__mono {
   width: 100px; height: 100px; display: grid; place-items: center;
   font-family: var(--f-pixel); font-size: 34px; color: var(--cyan);
