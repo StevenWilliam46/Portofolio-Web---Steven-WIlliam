@@ -7,7 +7,7 @@ const PROFILE = {
   name: "Steven William",
   alias: "AceSaga99",
   email: "stevenwilliam6011@gmail.com",
-  cv: "https://drive.google.com/file/d/1Dsn008VnwXanC5xTMbEblwJJfPuOzsEe/view?usp=sharing",
+  cv: "https://drive.google.com/file/d/174J8rteVczWQbyLwnCz79aAsi6HjX0jn/view?usp=sharing",
   links: {
     linkedin: "https://www.linkedin.com/in/steven-william-168033440/",
     github: "https://github.com/StevenWilliam46",
